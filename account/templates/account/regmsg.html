@@ -1,0 +1,100 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Verification</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+</head>
+
+<style>
+:root {
+ --primary-color: rgb(255, 92, 92);
+ --white: rgb(251,251,251);
+ --username: #5b7083;
+ --dark: rgb(40,40,40);
+ --grey: #EFF3F4;
+ --lightgrey: rgb(250,250,250);
+ --purple: #BA55D3;
+}
+
+[data-theme='dark'] {
+--username: rgb(200,200,200);
+  --primary-color: #BA55D3;
+ --white: rgb(251,251,251);
+ --dark: #fff;
+ --grey: rgb(60,60,60);
+ --lightgrey: rgb(30,30,30);
+ --purple: #BA55D3;
+}
+
+*{
+	text-decoration: none;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+	font-family: 'Open Sans', sans-serif, Roboto,Helvetica,'Poppins',Arial,sans-serif,-apple-system,BlinkMacSystemFont;
+	margin: 0;
+}
+
+html, body{
+  font-family: 'Open Sans', sans-serif, Roboto,Helvetica,'Poppins',Arial,sans-serif,-apple-system,BlinkMacSystemFont;
+  font-weight: 400;
+  font-size: 16px;
+  -ms-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--grey);
+  color: var(--dark);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+}
+
+h1 { font-size: 140%; font-weight: bold; color: var(--purple);}
+
+.card-msg{
+  gap: 0.4rem;
+  width: 40%;
+  padding: 30px;
+  height: auto;
+  overflow-x: auto;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--lightgrey);
+  border: .1px solid rgba(0,0,0, 0.2);
+  border-radius: 15px;
+  z-index: 1000;
+}
+
+@media(max-width: 900px){
+.card-msg{
+  width: 70%;
+}
+}
+</style>
+
+<body>
+
+<div class="card-msg">
+    <h1 class="mb-2 success">Verify Your Email Address </h1>
+    <span>Thank you for signing up on tlok we have sent you a verification email. </span>
+    <span>All you need to do is to go to your mail and verify your email address before you can login. </span>
+</div>
+
+<script>
+    const currentTheme = localStorage.getItem('theme');
+if (currentTheme) {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+}
+</script>
+</body>
+</html>

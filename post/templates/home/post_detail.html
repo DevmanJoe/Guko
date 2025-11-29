@@ -1,0 +1,916 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tag %}
+{% load humanize %}
+{% load crispy_forms_tags %}
+
+
+{% block head %}
+
+{% endblock %}
+
+
+{% block content %}
+
+<body>
+
+
+<style>
+
+button{
+border: none;
+outline: none;
+background: initial;
+}
+
+button:hover{
+border: none;
+outline: none;
+background: initial;
+}
+
+button:focus{
+border: none;
+outline: none;
+background: initial;
+}
+
+button:click{
+border: none;
+outline: none;
+background: initial;
+}
+.ro{
+    display: grid;
+    grid-template-columns: 25% 55% 20%;
+    gap: 5px;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+
+.slide-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: auto;
+  position: relative;
+}
+
+.slide-container .slide {
+  width: 100%;
+}
+
+.slide-container .slide.fade {
+  animation: fade 0.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
+}
+
+.slide-container .slide img {
+  width: 100%;
+}
+
+.slide-container .prev,
+.slide-container .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -22px;
+  padding: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  transition: all 0.6s ease;
+  border-radius: 100%;
+  user-select: none;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.slide-container .prev:hover,
+.slide-container .next:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+}
+
+.slide-container .prev {
+  left: 2px;
+}
+
+.slide-container .next {
+  right: 2px;
+}
+
+.dots-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  margin-top: -50px;
+  z-index: 900;
+  background: rgba(0,0,0, .5);
+  box-shadow: 0 -2px 5px -2px #333;
+}
+
+.dots-container:after {
+content: "";
+background: rgba(220,220,220, .5);
+z-index: 900;
+}
+
+.dots-container .dot {
+z-index: 900;
+  cursor: pointer;
+  margin: 5px;
+  width: 20px;
+  height: 20px;
+  color: #333;
+  border-radius: 50%;
+  background-color: #ee88ff;
+}
+
+.dots-container .dot.active {
+  border: 2px solid purple;
+}
+
+
+.tooltiptext {
+  display: none;
+  width: 140px;
+  background-color: #ba67c8;
+  color: white;
+  text-align: center;
+  border-radius: 6px;
+  position: relative;
+  padding: 5px;
+}
+
+
+.space{
+    height: 250px;
+    width: 100%;
+    visibility: hidden;
+}
+
+.moda {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  gap: 0.4rem;
+  width: 300px;
+  padding: 30px;
+  height: 200px;
+  overflow-x: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--lightgrey);
+  color: var(--dark);
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  z-index: 1000;
+    box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 7px 20px 0 rgba(0, 0, 0, 0.17);
+  	animation-name: fade;
+	animation-duration: 1s;
+}
+
+
+.btn-close {
+  padding: 10px;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  color: var(--dark);
+  background-color: var(--grey);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1;
+}
+.hidden {
+  display: none;
+}
+
+.mod{
+margin: auto;
+}
+
+
+#li{
+border: 0;
+outline: 0;
+cursor: pointer;
+}
+
+.more{
+    width: 100%;
+    text-align: end;
+}
+
+.more img{
+    filter: invert(44%) sepia(20%) saturate(475%) hue-rotate(167deg) brightness(92%) contrast(92%);
+    margin-top: -5%;
+}
+
+
+@media (max-width: 850px) {
+
+.right-side{
+display: none;
+}
+
+.ro{
+    display: grid;
+    grid-template-columns: 15% 80% 5%;
+    gap: 14px;
+}
+
+}
+
+@media (max-width: 750px) {
+.right-side{
+display: none;
+}
+}
+
+@media(max-width: 600px){
+
+.ro{
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 5px;
+}
+
+}
+
+</style>
+
+
+<div class="container-fluid mt-3">
+    <div class="ro">
+
+        <div class="left-div"></div>
+
+        <div class="main-content">
+            <div class="" style="">
+                <div class="">
+                    <div class="">
+
+                        {% if request.user.username == post.user.username %}
+
+                            <div style="display: flex; justify-content: space-between;">
+
+                                <span class="d-flex mb-3">
+                                    <span class="mr-3">
+                                        <a href="{% url 'profile' post.user.username %}" style="">
+                                        <img class="rounded-circle " alt="{{ post.user.username }}"
+                                             src="{{ post.user.profile.profileImage.url }}"
+                                             style=" width: 60px; height: 60px;">
+                                        </a>
+                                     </span>
+                                    <span>
+                                        <span class="fullname mt-3 mb-1">
+                                        <b>{{ post.user.name }}</b>
+                                        </span><br>
+                                        <small class="un">@{{ post.user.username }}</small> |
+                                        <small class="un ">{{ post.date|timesince|da }} </small>
+                                    </span>
+                                </span>
+
+                                <span class="ml-3">
+
+                                    <div class="dropdown" style="height: 1em; margin-top: -3px; margin-right: -3px;">
+                                        <button class="icon-btn dropdown-toggle" type="button" id="dropdownMenuButton" onfocus="drop_down(event)" onblur="remove_drop_down(event)" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <svg width="30" height="30" style="" fill="currentColor"
+                                                 class="bi bi-three-dots svbt" viewBox="0 0 16 16">
+                                                <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                                            </svg>
+                                        </button>
+                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                <button class="dropdown-item btn-open" style="color: #e0245e;">
+                                                    <svg width="1.1em" height="1.1em" viewBox="0 0 16 16" class="bi bi-trash" fill="#e0245e" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                                        <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4L4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                                                    </svg>
+                                                    &nbsp;Delete
+                                                </button>
+                                                <button class="dropdown-item ">
+                                                    <a class="" style="" href="{% url 'post-update' post.id %}">
+                                                    <svg width="1.1em" height="1.1em" viewBox="0 0 16 16" class="bi bi-pencil" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                        <path fill-rule="evenodd" d="M11.293 1.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1 0 1.414l-9 9a1 1 0 0 1-.39.242l-3 1a1 1 0 0 1-1.266-1.265l1-3a1 1 0 0 1 .242-.391l9-9zM12 2l2 2-9 9-3 1 1-3 9-9z"/>
+                                                        <path fill-rule="evenodd" d="M12.146 6.354l-2.5-2.5.708-.708 2.5 2.5-.707.708zM3 10v.5a.5.5 0 0 0 .5.5H4v.5a.5.5 0 0 0 .5.5H5v.5a.5.5 0 0 0 .5.5H6v-1.5a.5.5 0 0 0-.5-.5H5v-.5a.5.5 0 0 0-.5-.5H3z"/>
+                                                    </svg>
+                                                    &nbsp;Edit post
+                                                    </a>
+                                                </button>
+                                        </div>
+                                    </div>
+
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+                    </div>
+
+            {% if request.user.username != post.user.username %}
+            <div style="display: flex; justify-content: evenly;">
+                <div class="d-flex">
+                    <span class="m-1">
+                        <a href="{% url 'profile' post.user.username %}" style="">
+                        <img class="rounded-circle " alt="{{ post.user.username }}"
+                             src="{{ post.user.profile.profileImage.url }}"
+                             style=" width: 60px; height: 60px;">
+
+                        </a>
+                    </span>
+                    <span>
+                        <span class="fullname mt-3 mb-1">
+                            <a href="{% url 'profile' post.user.username %}">
+                                <b>{{ post.user.name }}</b>
+                            </a>
+                        </span><br>
+                        <span class="d-flex">
+                            <span class="mr-1">
+                                <a href="{% url 'profile' post.user.username %}">
+                                    <small class="un">@{{ post.user.username }}</small> |
+                                    <small class="un ">{{ post.date|timesince|da }} </small>
+                                </a>
+                            </span> |
+                            <div class="d-flex ml-1">
+                                {% if post.user.profile.phone_number %}
+                                <span class="ml-2 mr-2">
+                                <a href="tel:{{ post.user.profile.phone_number }}" class="bt un">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="22" fill="currentColor" viewBox="0 -960 960 960" width="24"><path d="M798-92q-125 0-251-57.667T315-313Q208.334-419.667 150.334-546.167T92.334-797q0-30 20.333-50.833Q133-868.667 163-868.667h147q33 0 53.666 17 20.667 17 28 49l26.333 113q4.667 27.667-1.166 48.333-5.834 20.667-23.167 35.667l-103.667 93.333Q310-479.667 333.833-449.5q23.833 30.167 54.833 59.5 30.667 32 61.001 55.834 30.333 23.833 61.667 40.5l100.333-100q18-18.333 40.167-24.5 22.166-6.167 47.833-.167l103 23.667q32.333 9.333 49.166 29.667 16.834 20.333 16.834 51.666V-163q0 30-20.834 50.5Q827-92 798-92Z"/></svg>
+                                </a>
+                                </span>
+                                {% endif %}
+                                <span class="ml-2 mr-2">
+                                    <a href="{% url 'directs' post.user.username %}" style="">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="currentColor" class="bo bi-envelope-fill un" viewBox="0 0 16 16">
+                                            <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/>
+                                        </svg>
+                                    </a>
+                                </span>
+                            </div>
+                        </span>
+                    </span>
+                </div>
+
+            </div>
+            {% endif %}
+
+            <div class="mt-3 ">
+                {% if post.name %}
+                    <h1 class="mb-3 ta-l"> {{ post.name }} </h1>
+                {% endif %}
+            </div>
+            <div class="content-div">
+
+                <div class="slide-container">
+                    {% if post.file.count > 0 %}
+                    {% for img in post.file.all %}
+                    <div class="slide fade">
+                        {% if img.file.url|slice:"-3:" == 'mp4' or img.file.url|slice:"-3:" == 'mp3' or img.file.url|slice:"-3:" == 'mkv' %}
+                            <video id="{{ forloop.counter0 }}" src="{{img.file.url}}" class="card-img vid vid-post d-block lazy" controls type="video/mp4"></video>
+                        {% else %}
+                            <img alt="{{ post.name }}" class="card-img img-fluid w-100 d-block img-post lazy" src="{{ img.file.url }}" style="width: 100%; height: auto; min-height: 400px; max-height: 500px;">
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+
+                    {% if post.file.count > 1 %}
+                    <span class="prev">&#10094</span>
+                    <span class="next">&#10095</span>
+                    {% endif %}
+
+                </div>
+                {% if post.file.count > 1 %}
+                    <div class="dots-container ">
+                        {% for im in post.file.all %}
+                            <span class="dot"></span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="m-3">
+
+                <span class="card-text mt-3" style="overflow-wrap: break-word; display:inline-block; width: 100%; font-size: 17px; line-height:28px;">
+                    {% autoescape off %}
+                   {{ post.content|linebreaksbr|hashtag_links|filus }}
+                    {% endautoescape %}
+                </span>
+
+                <div class="m-1" style="">
+
+                    <div class="" style="display: flex; justify-content: space-between;">
+
+                        <div class="isb" style="">
+                                <div class="d-flex ">
+                                {% if total_views == 0 %}0
+                                {% else %}
+                                    <span class="mr-2">
+                                        {{ total_views|conv }}
+                                    </span>
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="eye" height="28px" viewBox="0 -960 960 960" width="28px" fill="currentColor"><path d="M480.24-364q56.76 0 96.26-39.74 39.5-39.73 39.5-96.5 0-56.76-39.74-96.26-39.73-39.5-96.5-39.5-56.76 0-96.26 39.74-39.5 39.73-39.5 96.5 0 56.76 39.74 96.26 39.73 39.5 96.5 39.5Zm-.24-28q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm.14 140Q355-252 252-319.5 149-387 96-500q53-113 155.86-180.5 102.85-67.5 228-67.5Q605-748 708-680.5 811-613 864-500q-53 113-155.86 180.5-102.85 67.5-228 67.5ZM480-500Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/></svg>
+                                    </span>
+                                {% endif %}
+                                </div>
+                            </div>
+
+                        <div class="isb" style="">
+                                <div class="d-flex " style="">
+                                    <div class="" id="like-count">
+                                        {% if total_likes == 0 %}
+                                             0
+                                        {% else %}
+                                        {{ total_likes|conv }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="love">
+                                        {% if user.is_authenticated %}
+                                        <div class="">
+                                            <form action="{% url 'like' %}" method="POST" style="" id="like">
+                                                {% csrf_token %}
+                                                {% if is_liked %}
+                                                <button type="submit" name="post_id" id="li"
+                                                        value="{{ post.id }}" class="bt lk ml-2">
+                                                <svg width="22" height="22" fill="red" class="love" id="lik" viewBox="0 0 16 16"> <path fill-rule="red" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>
+                                                </button>
+                                                {% else %}
+                                                <button type="submit" name="post_id" id="li"
+                                                        value="{{ post.id }}" class="bt ulk ml-2">
+                                                <svg width="22" height="22" fill="currentColor" class="unlove love" id="ulik" viewBox="0 0 16 16"> <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>
+                                                </button>
+                                                {% endif %}
+                                            </form>
+                                        </div>
+                                        {% else %}
+                                        <svg xmlns="http://www.w3.org/2000/svg" height="28" viewBox="0 -960 960 960" width="28"><path fill="currentColor" d="M630.154-472.385 480.846-615q-25.623-24.273-42.504-54.298-16.881-30.024-16.881-65.394 0-42.648 29.293-73.401 29.292-30.753 71.591-30.753 33.274 0 60.503 19.48 27.229 19.481 47.306 46.25 20.077-26.769 46.923-46.25 26.846-19.48 60.846-19.48 42.513 0 71.718 30.753 29.205 30.753 29.205 73.401 0 35.198-17.74 65.075-17.74 29.877-42.029 54.617L630.154-472.385Zm.407-40.538 124.78-121.313q20.969-19.849 37.141-45.142 16.172-25.293 16.172-55.314 0-30.808-20.211-52.385-20.211-21.577-50.366-21.577-27.674 0-48.78 16.942-21.104 16.943-37.681 39.096l-21.462 28.27-22.231-28.27q-15.808-22.153-36.913-39.096-21.105-16.942-48.779-16.942-30.155 0-50.366 21.577t-20.211 52.385q0 30.021 15.787 55.314 15.788 25.293 38.598 45.416l124.522 121.039ZM245-204.962l315.231 94.616 243.807-75.577q2.154-24.462-10.581-35.404-12.736-10.942-29.765-10.942H571.214q-19.868 0-40.368-2.116-20.5-2.115-40.769-9.423l-88.846-27.73 11.961-30.808 87.173 32q15.635 6.307 35.039 7.288 19.404.981 45.865.596h26.616-.039q0-23.021-10.923-37.157-10.923-14.137-27.846-20.65l-222.269-82.77-4.616-1.154q-1.538-.384-3.846-.384H245v199.615ZM97.423-121.154V-434.77h239.274q5.179 0 9.529 1.097 4.351 1.096 9.995 1.6L578.846-349q24.423 8.615 42.154 29.98 17.731 21.366 17.731 56.558h124.961q36.379 0 55.766 24.596 19.388 24.597 19.388 57.635v17.846L564.192-78.154 245-172.538v51.384H97.423Zm30.192-30.192h86.193v-253.231h-86.193v253.231Zm502.539-573Z"/></svg>
+
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                        <div class="isb" style="">
+                            <div class="d-flex" style="">
+                                <div class="" id="favourite-count">
+                                {% if total_favourite == 0 %}
+                                     0
+                                {% else %}
+                                {{ total_favourite|conv }}
+                                {% endif %}
+                                </div>
+                                <div class="favourite">
+                                    {% if user.is_authenticated %}
+                                        <form action="{% url 'favourite-post' %}" method="POST" style="" id="favourite">
+                                        {% csrf_token %}
+                                        {% if is_favourite %}
+                                        <button type="submit" name="po_id" id="fe" value="{{ post.id }}" class="btfav bt ml-2 bgc">
+                                            <svg xmlns="http://www.w3.org/2000/svg" id="{{p.id}}" width="22" height="22" fill="#F99E7E" class="bi bi-bookmark-heart-fill fav" viewBox="0 0 16 16">
+                                              <path d="M2 15.5a.5.5 0 0 0 .74.439L8 13.069l5.26 2.87A.5.5 0 0 0 14 15.5V2a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v13.5zM8 4.41c1.387-1.425 4.854 1.07 0 4.277C3.146 5.48 6.613 2.986 8 4.412z"/>
+                                            </svg>
+                                        </button>
+                                        {% else %}
+                                        <button type="submit" name="po_id" id="fe" value="{{ post.id }}" class="btunfav bt bgc ml-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" id="{{p.id}}" class="unfav fav" height="27" fill="currentColor" viewBox="0 -960 960 960" width="27"><path d="M252-198v-535.333q0-23.334 16.075-39.667Q284.15-789.333 308-789.333h344q23.85 0 39.925 16.333Q708-756.667 708-733.333V-198l-228-98-228 98Zm24-38 204-87.333L684-236v-497.333q0-12-10-22t-22-10H308q-12 0-22 10t-10 22V-236Zm0-529.333h408-408Z"/></svg>
+                                        </button>
+                                        {% endif %}
+                                    </form>
+                                    {% else %}
+                                        <svg xmlns="http://www.w3.org/2000/svg" id="{{p.id}}" class="unfav fav" height="27" fill="currentColor" viewBox="0 -960 960 960" width="27"><path d="M252-198v-535.333q0-23.334 16.075-39.667Q284.15-789.333 308-789.333h344q23.85 0 39.925 16.333Q708-756.667 708-733.333V-198l-228-98-228 98Zm24-38 204-87.333L684-236v-497.333q0-12-10-22t-22-10H308q-12 0-22 10t-10 22V-236Zm0-529.333h408-408Z"/></svg>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="share isb" id="share" style="">
+                            <svg xmlns="http://www.w3.org/2000/svg" id="{{p.id}}" class="share" height="25" fill="currentColor" viewBox="0 -960 960 960" width="25"><path d="M721.294-106q-38.627 0-65.627-27.049-27-27.049-27-65.691 0-8.199 1.5-17.825 1.5-9.625 5.166-17.435L312.667-424.667q-13.334 17.667-32.785 27.5-19.451 9.834-41.215 9.834-38.611 0-65.639-27.04Q146-441.412 146-480.039q0-38.628 27.028-65.628t65.639-27q22.236 0 41.451 9.5T312.667-536l322.666-190q-3.666-8.048-5.166-17.35-1.5-9.302-1.5-17.983 0-38.611 27.039-65.639T721.373-854Q760-854 787-827.007q27 26.994 27 65.556 0 39.451-27.028 66.118-27.027 26.666-65.639 26.666-22 0-41-9.166-19-9.167-33-26.834l-322 189.334q3 8 4.5 17.459 1.5 9.46 1.5 17.828 0 8.368-1.5 17.54-1.5 9.173-4.5 17.173l322 189.333q14-16.333 32.667-25.833t41.333-9.5q38.612 0 65.639 26.549Q814-238.235 814-199.118 814-160 786.961-133q-27.039 27-65.667 27Z"/></svg>
+                        </div>
+
+                    </div>
+
+                    <div class="share-body " id="share-body" style="display: none;">
+                        <div class="ron mr-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#0a66c2" class="bi bi-linkedin" viewBox="0 0 16 16">
+                          <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+                        </svg></div>
+                        <div class="ron mr-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#1DA1F2" class="bi bi-twitter" viewBox="0 0 16 16">
+                          <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
+                        </svg></div>
+                        <div class="ron mr-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="red" class="bi bi-pinterest" viewBox="0 0 16 16">
+                          <path d="M8 0a8 8 0 0 0-2.915 15.452c-.07-.633-.134-1.606.027-2.297.146-.625.938-3.977.938-3.977s-.239-.479-.239-1.187c0-1.113.645-1.943 1.448-1.943.682 0 1.012.512 1.012 1.127 0 .686-.437 1.712-.663 2.663-.188.796.4 1.446 1.185 1.446 1.422 0 2.515-1.5 2.515-3.664 0-1.915-1.377-3.254-3.342-3.254-2.276 0-3.612 1.707-3.612 3.471 0 .688.265 1.425.595 1.826a.24.24 0 0 1 .056.23c-.061.252-.196.796-.222.907-.035.146-.116.177-.268.107-1-.465-1.624-1.926-1.624-3.1 0-2.523 1.834-4.84 5.286-4.84 2.775 0 4.932 1.977 4.932 4.62 0 2.757-1.739 4.976-4.151 4.976-.811 0-1.573-.421-1.834-.919l-.498 1.902c-.181.695-.669 1.566-.995 2.097A8 8 0 1 0 8 0"/>
+                        </svg></div>
+                        <div class="ron mr-2"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="red" class="bi bi-quora" viewBox="0 0 16 16">
+                          <path d="M8.73 12.476c-.554-1.091-1.204-2.193-2.473-2.193-.242 0-.484.04-.707.142l-.43-.863c.525-.45 1.373-.808 2.464-.808 1.697 0 2.568.818 3.26 1.86.41-.89.605-2.093.605-3.584 0-3.724-1.165-5.636-3.885-5.636-2.68 0-3.839 1.912-3.839 5.636 0 3.704 1.159 5.596 3.84 5.596.425 0 .811-.046 1.166-.15Zm.665 1.3a7 7 0 0 1-1.83.244C3.994 14.02.5 11.172.5 7.03.5 2.849 3.995 0 7.564 0c3.63 0 7.09 2.828 7.09 7.03 0 2.337-1.09 4.236-2.675 5.464.512.767 1.04 1.277 1.773 1.277.802 0 1.125-.62 1.179-1.105h1.043c.061.647-.262 3.334-3.178 3.334-1.767 0-2.7-1.024-3.4-2.224Z"/>
+                        </svg></div>
+
+                        <span id="btnCopy" class="ron mt-2">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor"
+                                 class="cop bi bi-link-45deg" viewBox="0 0 16 16">
+                              <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1.002 1.002 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4.018 4.018 0 0 1-.128-1.287z"/>
+                              <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243L6.586 4.672z"/>
+                            </svg> </span>
+
+                    </div>
+                    <p id="secretInfo" style="display: none;">{{ request.build_absolute_uri }}</p>
+
+                </div>
+
+            </div>
+
+            </div>
+
+            <div class="moda hidden" tabindex="-1">
+                <div class="mod">
+                        <div class="btn-close"></div>
+                        <h3 class=""> Delete Post </h3>
+                        <small>Are you sure you want to delete this post </small>
+                        <div class="form-group mt-3">
+                            <a class="btn btn-danger white post-delete" id="{{ post.id }}" style="color: white;">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white"
+                                 class="bi bi-trash "
+                                 viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd"
+                                      d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>&nbsp;&nbsp;Delete
+                                </a>
+                        </div>
+                </div>
+            </div>
+
+            <div class="overlay hidden"></div>
+
+            </div>
+                <div>
+                    {% include 'comments.html' %}
+                </div>
+
+            </div>
+        </div>
+
+        <div class="right-div "></div>
+
+    </div>
+</div>
+
+
+{% if request.user == post.user %}
+<script>
+    (function($){
+    $(document).on('click', '.post-delete', (e) => {
+    e.preventDefault()
+
+    id = e.currentTarget.id
+
+        $.ajax({
+            url: "{% url 'post-delete' pk=post.pk %}",
+            type: "POST",
+            data: {
+                'id': id,
+                'csrfmiddlewaretoken': '{{ csrf_token }}',
+            },
+            success: (d) => {
+            if (d.deleted == 'good'){
+                window.location.href = '/{{request.user.username}}'
+                }
+            }
+
+        })
+        return false;
+    });
+}(jQuery));
+
+
+
+const modal = document.querySelector(".moda");
+const overlay = document.querySelector(".overlay");
+const openModalBtn = document.querySelector(".btn-open");
+const closeModalBtn = document.querySelector(".btn-close");
+
+const openModal = function () {
+  modal.classList.remove("hidden");
+  overlay.classList.remove("hidden");
+};
+
+
+const closeModal = function () {
+  modal.classList.add("hidden");
+  overlay.classList.add("hidden");
+};
+
+closeModalBtn.addEventListener("click", closeModal);
+openModalBtn.addEventListener("click", openModal);
+overlay.addEventListener("click", closeModal);
+</script>
+{% endif %}
+
+{% if post.file.count > 1 %}
+<script>
+
+var nxt = document.querySelector(".next")
+
+var vid = document.querySelector("video");
+if (vid != null){
+vid.onended = function() {
+    next();
+};
+}
+
+var currentSlide = 0;
+const slides = document.querySelectorAll(".slide")
+const dots = document.querySelectorAll('.dot')
+
+const init = (n) => {
+  for (let i = 0; i < slides.length; i++){
+    slides[i].style.display = "none";
+    let v = document.getElementById(i)
+    if (v != null){
+        if (vid != null){
+            v.pause()
+        }
+    }
+    dots.forEach((dot) => {
+      dot.classList.remove("active")
+    })
+  }
+  slides[n].style.display = "block"
+  dots[n].classList.add("active")
+}
+document.addEventListener("DOMContentLoaded", init(currentSlide))
+const next = () => {
+  currentSlide >= slides.length - 1 ? currentSlide = 0 : currentSlide++
+  init(currentSlide)
+}
+
+const prev = () => {
+  currentSlide <= 0 ? currentSlide = slides.length - 1 : currentSlide--
+  init(currentSlide)
+}
+
+{% if post.file.count > 1 %}
+document.querySelector(".next").addEventListener('click', next)
+document.querySelector(".prev").addEventListener('click', prev)
+
+
+dots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    init(index)
+    currentSlide = index
+  })
+})
+{% endif %}
+
+</script>
+{% endif %}
+
+<script>
+
+
+{% if request.user.username == post.author.username %}
+
+var ebt = document.getElementById('eddebt')
+var ed = document.getElementById('edde')
+
+ebt.addEventListener('click', () => {
+if ( ed.style.display === 'none' ){
+    sb.style.display = 'block'
+}
+else{
+ed.style.display = 'none'
+}
+});
+
+document.addEventListener('click', (event) => {
+  if (!ebt.contains(event.target)) {
+    ed.style.display = 'none'
+  }
+});
+
+{% endif %}
+
+
+    var s = document.getElementById('share')
+     var sb = document.getElementById('share-body')
+
+        s.addEventListener('click', () => {
+        if ( sb.style.display === 'none' ){
+            sb.style.display = 'grid'
+            sb.style.gridTemplateColumns = '1fr 1fr 1fr 1fr 1fr 1fr'
+            sb.style.padding = '6px'
+        }
+        else{
+        sb.style.display = 'none'
+        }
+        })
+
+document.addEventListener('click', (event) => {
+  if (!s.contains(event.target)) {
+    sb.style.display = 'none'
+  }
+});
+
+
+        $(document).on('click', '#li', function(e) {
+        e.preventDefault();
+
+        ll = e.currentTarget.classList[1]
+        if (ll == 'ulk') {
+        var ulk = document.querySelector('.ulk')
+             ulk.innerHTML = `<svg width="22" height="22" fill="red" class="love" id="lik" viewBox="0 0 16 16"> <path fill-rule="red" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>`
+                var lo = parseInt(document.getElementById('like-count').innerText) + 1
+                document.getElementById('like-count').innerText = lo
+        } else if (ll == 'lk') {
+        var lk = document.querySelector('.lk')
+            lk.innerHTML = `<svg width="22" height="22" fill="currentColor" class="unlove love" id="ulik" viewBox="0 0 16 16"> <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>`
+                var ulo = parseInt(document.getElementById('like-count').innerText) - 1
+                document.getElementById('like-count').innerText = ulo
+        }
+
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'like' %}",
+            data:{
+                post_id:$('#li').val(),
+                csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+            },
+            dataType: "json",
+            success: function (data) {
+                if (data.total_likes === null){document.getElementById('like-count').innerText = `0`}
+                else{document.getElementById('like-count').innerText = `${data.total_likes}`}
+
+                if (data.is_liked == false){
+                document.getElementById('like').innerHTML = `
+                    <button type="submit" name="post_id" id="li" value="${data.post_id}" class="bt ulk ml-2">
+                    <svg width="22" height="22" fill="currentColor" class="unlove love" id="ulik" viewBox="0 0 16 16"> <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>
+                    </button>`
+                }
+                else if (data.is_liked == true){
+                 document.getElementById('like').innerHTML = `
+                    <button type="submit" name="post_id" id="li" value="${data.post_id}" class="bt lk ml-2">
+                    <svg width="22" height="22" fill="red" class="love" id="lik" viewBox="0 0 16 16"> <path fill-rule="red" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>
+                    </button>`
+                }
+            }
+        })
+
+    })
+
+
+
+    $(document).on('click', '.comment-love', function(e) {
+    e.preventDefault();
+
+    var tid = e.currentTarget.id
+
+
+
+    if (e.target.classList[0] == 'unlove'){document.querySelector(`.lik${tid}`).innerHTML = `<svg width="18" height="18" fill="red" class="comment-love" id="${tid}" viewBox="0 0 16 16"> <path fill-rule="red" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>`
+    var lio = parseInt(document.querySelector(`.likco${tid}`).innerText) + 1
+    document.querySelector(`.likco${tid}`).innerText = lio
+    }else{document.querySelector(`.lik${tid}`).innerHTML = `<svg width="18" height="18" fill="currentColor" class="unlove comment-love" id="${tid}" viewBox="0 0 16 16"> <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>`
+     var ulio = parseInt(document.querySelector(`.likco${tid}`).innerText) - 1
+    document.querySelector(`.likco${tid}`).innerText = ulio
+    }
+
+    $.ajax({
+            type: 'POST',
+            url: "{% url 'like-comment' %}",
+            data:{
+                post_id: tid,
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+            },
+            dataType: "json",
+            success: function (data) {
+                if (data.total_comment_likes === null){document.querySelector(`.likco${tid}`).innerText = `0`}
+                else{document.querySelector(`.likco${tid}`).innerText = `${data.total_comment_likes}`}
+
+                if (data.is_like == false){
+                document.querySelector(`.lik${tid}`).innerHTML = `<svg width="18" height="18" fill="currentColor" class="unlove comment-love" id="${tid}" viewBox="0 0 16 16"> <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>`
+                }
+                else if (data.is_like == true){
+                 document.querySelector(`.lik${tid}`).innerHTML = `<svg width="18" height="18" fill="red" class="comment-love" id="${tid}" viewBox="0 0 16 16"> <path fill-rule="red" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>`
+                 }
+            }
+        })
+
+})
+
+    $(document).on('click', '#favourite', function(e) {
+        e.preventDefault();
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'favourite-post' %}",
+            data:{
+                po_id:$('#fe').val(),
+                csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+            },
+            dataType: "json",
+            success: function (data) {
+                if (data.total_favourite === null){document.getElementById('favourite-count').innerText = `0`}
+                else{document.getElementById('favourite-count').innerText = `${data.total_favourite}`}
+
+                if (data.is_favourite == false){
+                document.getElementById('favourite').innerHTML = `
+                    <button type="submit" name="po_id" id="fe" value="${data.po_id}" class="btunfav ml-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" id="${data.po_id}" class="fav" height="27" fill="currentColor" viewBox="0 -960 960 960" width="27"><path d="M252-198v-535.333q0-23.334 16.075-39.667Q284.15-789.333 308-789.333h344q23.85 0 39.925 16.333Q708-756.667 708-733.333V-198l-228-98-228 98Zm24-38 204-87.333L684-236v-497.333q0-12-10-22t-22-10H308q-12 0-22 10t-10 22V-236Zm0-529.333h408-408Z"/></svg>
+                    </button>`
+                }
+                else if (data.is_favourite == true){
+                 document.getElementById('favourite').innerHTML = `
+                    <button type="submit" name="po_id" id="fe" value="${data.po_id}" class="btfav ml-2">
+                   <svg xmlns="http://www.w3.org/2000/svg" id="${data.po_id}" width="22" height="22" fill="#F99E7E" class="bi bi-bookmark-heart-fill" viewBox="0 0 16 16">
+                      <path d="M2 15.5a.5.5 0 0 0 .74.439L8 13.069l5.26 2.87A.5.5 0 0 0 14 15.5V2a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v13.5zM8 4.41c1.387-1.425 4.854 1.07 0 4.277C3.146 5.48 6.613 2.986 8 4.412z"/>
+                    </svg>
+                    </button>`
+                }
+            }
+        })
+
+    })
+
+
+
+      var $body = document.getElementsByTagName('body')[0];
+      var $btnCopy = document.getElementById('btnCopy');
+      var secretInfo = document.getElementById('secretInfo').innerHTML;
+
+      var copyToClipboard = function(secretInfo) {
+        var $tempInput = document.createElement('INPUT');
+        $body.appendChild($tempInput);
+        $tempInput.setAttribute('value', secretInfo)
+        $tempInput.select();
+        document.execCommand('copy');
+        $body.removeChild($tempInput);
+      }
+
+      $btnCopy.addEventListener('click', function(ev) {
+        copyToClipboard(secretInfo);
+         var x = document.querySelector(".snackText");
+         x.className += " show";
+         setTimeout(function() {
+            x.className = x.className.replace("show", "");
+         }, 3000);
+         setTimeout(() => {
+        //$('.cop').show()
+        }, 3500)
+        });
+
+
+        $(document).on('submit', '.form', function(event) {
+          event.preventDefault();
+          $.ajax({ // create an AJAX call...
+              data: $(this).serialize(), // get the form data
+              type: $(this).attr('method'), // GET or POST
+              url: $(this).attr('action'), // the file to call
+              success: function(data) {
+                  if (data.msg === 'good'){
+                      $('.comm-send').hide()
+                      form.reset()
+                      $('#moe').load(" #moe "); // update the DIV
+                      $('.comm-nosend').show()
+                }
+              }
+          });
+          return false;
+        });
+
+
+</script>
+
+</div>
+
+</body>
+
+{% endblock %}

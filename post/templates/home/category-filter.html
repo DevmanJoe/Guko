@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tag %}
+
+
+{% block content %}
+
+
+<div class="container-fluid mt-3">
+    <div class="ro">
+        <div class="left-side"></div>
+
+        <div class="main-posts" >
+
+            <div class="d-flex justify-content-center post-type">
+                <span class="m-2 post-nav this" id="usr"> Users </span>
+                <span class="m-2 ml-2 mr-2 post-nav" id="po"> Post </span>
+                <span class="m-2 post-nav" id="cat"> Category </span>
+            </div>
+
+            <b>{{category.has_next}}</b>
+
+            <div class="infinite-container tag">
+
+            </div>
+
+            <div class="ta-c">
+              {% if category.has_next %}
+                <a class="infinite-more-link" href="?page={{ category.next_page_number }}">
+                    <div class="spinner-border text-dark" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </a>
+              {% endif %}
+
+        <div class="loading" style=""></div>
+
+    </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="{% static 'js/jquery.waypoints.min.js' %}" ></script>
+<script src="{% static 'js/infinite.min.js' %}" ></script>
+<script src="{% static 'js/jwpi.js' %}" ></script>
+
+<script>
+
+
+$(document).ready(function(){
+var q = document.querySelector(".input")
+q.addEventListener('input', (c) => {
+
+        $.ajax({
+            url: '{% url 'categoryfilter' %}',
+            data: {
+                'q': q.value,
+                'csrfmiddlewaretoken': '{{ csrf_token }}',
+            },
+            dataType:'json',
+            type: 'post',
+            success: function(res){
+                const da = res.category;
+                console.log(da)
+                $(".tag").html("");
+                da.forEach(data=> {
+                $('.tag').append(`
+                <div class="infinite-item cati"><span>
+                    <a href="/account/category/${ data.user__username }/${ data.name }/${ data.id }" class="">
+                    <img class="img-fluid tag-img-post" src="media/${ data.image }" alt="${ data.name }">
+                    </a>
+                </span></div>
+                `)
+                })
+
+                 if (q.value == ''){
+                     $("#articles").html("<h2>No search was found</h2>");
+                 }
+            }
+
+        })
+     })
+
+
+});
+
+
+</script>
+
+{% endblock %}

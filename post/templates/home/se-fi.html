@@ -1,0 +1,33 @@
+{% load static %}
+
+<div class="">
+    {% for u in user %}
+        <div class="singel-result">
+        <a href="{% url 'profile' u.username %}" class="search-item-result">
+            <span class="d-flex">
+                <span>
+                    <img class="search-result-profile_pic profile-img" src="{{u.profile.profileImage.url}}" alt="">
+                </span>
+
+                <span>
+                    <b>{{u.name}}</b><br>
+                    <small class="un username" style="text-align: left; float: left;">{{u.username}}</small>
+                </span>
+            </span>
+        </a>
+        </div>
+        <hr>
+    {% endfor %}
+
+    {% for p in post %}
+        <div class="singel-result">
+            <a href="{% url 'post-detail' pk=p.pk %}" class="search-item-result">
+                <span>
+                    <b style="text-align: left; float: left;">{{p.name}}</b><br>
+                </span>
+            </a>
+        </div>
+        <hr>
+    {% endfor %}
+</div>
+

@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load  custom_tag %}
+{% load humanize %}
+{% load crispy_forms_tags %}
+
+
+{% block content %}
+
+
+<div class="container-fluid mt-3">
+    <div class="tag-ro">
+        <div class="left-side"></div>
+
+        <div class="main-posts">
+
+            <div class="infinite-container tag">
+                {% for p in post %}
+
+                <div class="main-content infinite-item">
+
+                    <div class=" mt-3 " style="width: 100%;">
+                        <div class="d-flex">
+
+                            <span>
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <img src="{{ p.user.profile.profileImage.url }}" class="profile-img " alt="DP">
+                                    </a>
+                                </span>
+
+                            <span class="" style="display: flex; flex-direction: column;">
+                                <span class="fullname">
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <b>{{ p.user.name }}</b>
+                                    </a>
+                                </span>
+                                <span>
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <small class="un username">@{{ p.user.username }}</small> |
+                                        <small class="un">{{p.date|timesince|da}}</small>
+                                    </a>
+                                </span>
+                            </span>
+
+                        </div>
+
+                        <div class=" ">
+
+                            <div class="carousel-inner" role="listbox">
+                                <a href="{% url 'post-detail' pk=p.pk %}" style="">
+                                    {% if p.file.count > 0 %}
+                                    {% for img in p.file.all %}
+                                        {% if forloop.counter > 1 %}
+                                            <div class="numopost">
+                                            <span>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" class="bi bi-files mb-1" viewBox="0 0 16 16">
+                                                  <path d="M13 0H6a2 2 0 0 0-2 2 2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 2 2 0 0 0 2-2V2a2 2 0 0 0-2-2m0 13V4a2 2 0 0 0-2-2H5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1M3 4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+                                                </svg>
+                                            </span>
+                                            <span class="ml-1">{{ forloop.counter }}</span>
+                                        </div>
+                                        {% endif %}
+                                    <div class="carousel-item text-center text-light {% if forloop.first %} active{% endif %}">
+                                    {% if img.file.url|slice:"-3:" == 'mp4' or img.file.url|slice:"-3:" == 'mp3' or img.file.url|slice:"-3:" == 'mkv' %}
+
+
+                                        <video class="vid tag-img-post lazy" id="vid{{p.id}}" loop >
+                                            <source src="{{img.file.url}}" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+
+                                    {% else %}
+                                    <img class="img-fluid tag-img-post " id="" loading="lazy" src="{{ img.file.url }}"
+                                         alt="{{ p.name }}" style="">
+
+                                    {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                    {% endif %}
+                                </a>
+                                </div>
+
+                            <div class="m-1">
+                                    {% if p.price %}
+
+                                    {% if p.discount %}
+                                    <h6 class="pode del">
+                                        <del>{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{ p.price|intcomma }}
+                                        </del>
+                                    </h6>
+                                    <h5 class="pode">{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{ p.discount|intcomma }}</h5>
+                                    {% else %}
+                                    <h5 class="pode">{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{p.price|intcomma }}</h5>
+                                    {% endif %}
+
+                                    {% else %}
+                                    {% endif %}
+                                </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% empty %}
+                <h2 class="empty">No favourite post</h2>
+                {% endfor %}
+            </div>
+
+            <div class="ta-c">
+                  {% if post.has_next %}
+                    <a class="infinite-more-link" href="?page={{ post.next_page_number }}">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </a>
+                  {% endif %}
+
+                    <div class="loading" style=""></div>
+
+                </div>
+
+        </div>
+
+        <div class="right-side ml-3"></div>
+
+    </div>
+</div>
+
+
+
+<script src="{% static 'js/jquery.waypoints.min.js' %}" ></script>
+<script src="{% static 'js/infinite.min.js' %}" ></script>
+<script>
+
+var videos
+videos = document.querySelectorAll("video");
+
+var infinite = new Waypoint.Infinite({
+  element: $('.infinite-container')[0],
+  onBeforePageLoad: function () {
+    $('.loading').show();
+  },
+  onAfterPageLoad: function ($items) {
+    $('.loading').hide();
+    videos = document.querySelectorAll("video");
+    playPauseVideo(videos)
+  }
+});
+
+
+
+function playPauseVideo(videos) {
+
+for (fi = 0; fi < videos.length; fi++) {
+    videos[fi].muted = true;
+
+    let options = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 1.0
+    }
+    let vv = videos[fi].id
+    let callback = (entries, observer) => {
+        entries.forEach(entry => {
+            if(entry.target.id == `${vv}`){
+                if(entry.isIntersecting){
+                    entry.target.play()
+                }else{
+                    entry.target.pause()
+                }
+            }
+        })
+    }
+    let observer = new IntersectionObserver(callback, options)
+    observer.observe(document.querySelector(`#${vv}`));
+}
+}
+
+playPauseVideo(videos);
+
+
+</script>
+{% endblock %}

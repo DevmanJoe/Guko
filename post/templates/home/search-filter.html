@@ -1,0 +1,467 @@
+{% load static %}
+{% load custom_tag %}
+{% load humanize %}
+<style>
+#loader{
+height: 30px;
+width: 30px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+#loader::after{
+content: "";
+width: 30px;
+height: 30px;
+border: 5px solid #ee88ff;
+border-top-color: purple;
+border-radius: 100%;
+animation: load 0.75s ease infinite;
+}
+
+@keyframes load{
+   from {transform: rotate(0turn)}
+   to {transform: rotate(1turn)}
+}
+
+.next {
+  cursor: pointer;
+  font-weight: bold;
+  background: #BA55D3;
+  color: var(--white);
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+.pro-img{
+width: 50px;
+height: 50px;
+border-radius: 100%;
+margin-right: 10px;
+margin-left: 5px;
+}
+
+
+</style>
+
+
+
+<div class="filter-user">
+    {% if user %}
+
+    <div class="infinite-container f-user">
+        {% for u in user %}
+        <div class="singel-result infinite-item">
+        <a href="{% url 'profile' u.username %}" class="search-item-result">
+            <span class="d-flex">
+                <span>
+                    <img class="pro-img" src="{{u.profile.profileImage.url}}" alt="">
+                </span>
+
+                <span>
+                    <b>{{u.name}}</b><br>
+                    <small class="un username" style="text-align: left; float: left;">{{u.username}}</small>
+                </span>
+            </span>
+        </a>
+        </div>
+        <hr>
+        {% empty %}
+            <h2 class="empty">No User Found</h2>
+        {% endfor %}
+    </div>
+
+      {% if user.has_next %}
+        <div class="d-flex justify-content-center">
+            <a href="?page={{ user.next_page_number }}" class="next btn" id="loadmorebtn" >Load More</a>
+            <input id="page_number" type="hidden" value="{{ user.next_page_number }}">
+            <div class="" style="display: none;" id="loader"></div>
+        </div>
+      {% endif %}
+
+    {% endif %}
+</div>
+
+<div class="filter-tag">
+    {% if tag %}
+    <div class="tag f-tag">
+        {% for t in tag %}
+        <div class="">
+                <a href="{% url 'post-detail' pk=t.pk %}" class="search-item-result">
+                    <span class="">
+                        <span>
+                            <div class="carousel-inner" role="listbox">
+                         {% if t.file.count > 0 %}
+                        {% for img in t.file.all %}
+                            {% if forloop.first %}
+                        {% if img.file.url|slice:"-3:" == 'mp4' or img.file.url|slice:"-3:" == 'mp3' or img.file.url|slice:"-3:" == 'mkv' %}
+                              <video class="vid tag-img-post lazy" id="vid{{t.id}}" loop>
+                                <source src="{{ img.file.url }}" type="video/mp4">
+                              </video>
+                        {% else %}
+                           <img class="img-fluid tag-img-post" loading="lazy" src="{{ img.file.url }}" alt="{{ t.name }}">
+                          {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        {% endif %}
+                        </div>
+                            <div class="m-1">
+                                    {% if t.price %}
+
+                                    {% if t.discount %}
+                                    <h6 class="pode del">
+                                        <del>{% if t.currency == None %}₦{% else %}{{t.currency}}{% endif %} {{ t.price|intcomma }}
+                                        </del>
+                                    </h6>
+                                    <h5 class="pode">{% if t.currency == None %}₦{% else %}{{t.currency}}{% endif %} {{ t.discount|intcomma }}</h5>
+                                    {% else %}
+                                    <h5 class="pode">{% if t.currency == None %}₦{% else %}{{t.currency}}{% endif %} {{t.price|intcomma }}</h5>
+                                    {% endif %}
+
+                                    {% else %}
+                                    {% endif %}
+                                </div>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+        {% endfor %}
+    </div>
+
+      {% if tag.has_next %}
+        <div class="d-flex justify-content-center">
+            <a href="?page={{ tag.next_page_number }}" class="next btn" id="loadmorebtn" >Load More</a>
+            <input id="page_number" type="hidden" value="{{ tag.next_page_number }}">
+            <div class="" style="display: none;" id="loader"></div>
+            </div>
+      {% endif %}
+
+    {% endif %}
+</div>
+
+<div class="filter-post">
+    {% if post %}
+    <div class="tag f-post">
+        {% for p in post %}
+        <div class="">
+                <a href="{% url 'post-detail' pk=p.pk %}" class="search-item-result">
+                    <span class="">
+                        <span>
+                            <div class="carousel-inner" role="listbox">
+                         {% if p.file.count > 0 %}
+                        {% for img in p.file.all %}
+                            {% if forloop.first %}
+                        {% if img.file.url|slice:"-3:" == 'mp4' or img.file.url|slice:"-3:" == 'mp3' or img.file.url|slice:"-3:" == 'mkv' %}
+                              <video class="vid tag-img-post lazy" id="vid{{p.id}}" loop>
+                                <source src="{{ img.file.url }}" type="video/mp4">
+                              </video>
+                        {% else %}
+                           <img class="img-fluid tag-img-post" loading="lazy" src="{{ img.file.url }}" alt="{{ p.name }}">
+                          {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        {% endif %}
+                        </div>
+                            <div class="m-1">
+                                    {% if p.price %}
+
+                                    {% if p.discount %}
+                                    <h6 class="pode del">
+                                        <del>{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{ p.price|intcomma }}
+                                        </del>
+                                    </h6>
+                                    <h5 class="pode">{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{ p.discount|intcomma }}</h5>
+                                    {% else %}
+                                    <h5 class="pode">{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{p.price|intcomma }}</h5>
+                                    {% endif %}
+
+                                    {% else %}
+                                    {% endif %}
+                                </div>
+                        </span>
+                    </span>
+                </a>
+            </div>
+
+        {% empty %}
+        <h2 class="empty">No Post Found</h2>
+        {% endfor %}
+    </div>
+
+      {% if post.has_next %}
+        <div class="d-flex justify-content-center">
+            <a href="?page={{ post.next_page_number }}" class="next btn" id="loadmorebtn" >Load More</a>
+            <input id="page_number" type="hidden" value="{{ post.next_page_number }}">
+            <div class="" style="display: none;" id="loader"></div>
+            </div>
+      {% endif %}
+
+    {% endif %}
+</div>
+
+<div class="filter-category">
+    {% if category %}
+    <div class="tag" id="articles">
+        {% for c in category %}
+            <div class="cati">
+                <span>
+                    <a href="{% url 'account:category' c.user.username c.name|slugify c.pk %}" class="">
+                    <img class="img-fluid tag-img-post" src="{{c.image.url}}" alt="{{c.name}}">
+                    </a>
+                </span>
+            </div>
+        {% empty %}
+        <h2 class="empty">No Category Found</h2>
+        {% endfor %}
+    </div>
+        {% if category.has_next %}
+            <div class="d-flex justify-content-center">
+            <a href="?page={{ category.next_page_number }}" class="next btn" id="loadmorebtn" >Load More</a>
+            <input id="page_number" type="hidden" value="{{ category.next_page_number }}">
+            <div class="" style="display: none;" id="loader"></div>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+
+<script>
+
+var videos
+videos = document.querySelectorAll("video");
+
+function playPauseVideo(videos) {
+
+for (fi = 0; fi < videos.length; fi++) {
+    videos[fi].muted = true;
+
+    let options = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 1.0
+    }
+    let vv = videos[fi].id
+    let callback = (entries, observer) => {
+        entries.forEach(entry => {
+            if(entry.target.id == `${vv}`){
+                if(entry.isIntersecting){
+                    entry.target.play()
+                }else{
+                    entry.target.pause()
+                }
+            }
+        })
+    }
+    let observer = new IntersectionObserver(callback, options)
+    observer.observe(document.querySelector(`#${vv}`));
+}
+}
+
+playPauseVideo(videos);
+
+
+
+
+var ldm = document.getElementById("loadmorebtn")
+if (ldm != null){
+var price
+var discount
+var tagprice
+var tagdiscount
+var vio
+
+price = ''
+discount = ''
+tagprice = ''
+tagdiscount = ''
+vio = ''
+
+(function($){
+    $("#loadmorebtn").click(function(e){
+        $('#loadmorebtn').hide()
+        $('#loader').show()
+        var directspage = document.getElementById('page_number');
+        var page_number = parseInt(directspage.value);
+        e.preventDefault();
+
+        var filter = document.querySelector(".filter")
+        var q = document.querySelector(".input")
+
+        $.ajax({
+            url: '{% url 'categoryfilter' %}',
+            data: {
+                'f': filter.value,
+                'q': q.value,
+                'directspage': page_number,
+                'csrfmiddlewaretoken': '{{ csrf_token }}',
+            },
+            dataType:'json',
+            type: 'get',
+            cache: false,
+            success: function(data){
+                if(data.empty == true){
+                    $("#loadmorebtn").hide();
+                    $('#loader').hide()
+                } else {
+                        for (fi = 0; fi < data.length; fi++) {
+                        if (filter.value == 'category'){
+                        $('#articles').append(`
+                        <div class="infinite-item cati">
+                        <span>
+                            <a href="/account${data[fi].link}" class="">
+                            <img class="img-fluid tag-img-post" src="/media/${data[fi].image}">
+                            </a>
+                        </span></div>`)}
+
+                        else if (filter.value == 'post'){
+                        let fil = `${data[fi].file}`
+                        if(data[fi].price !== null){
+                            price = `<h5 class="pode">${data[fi].currency} ${data[fi].price}</h5>`
+                            discount = ''
+                        }
+                        
+                        if(data[fi].discount !== null){discount = `
+                            <h6 class="pode del"><del>${data[fi].currency} ${data[fi].price}</del></h6>
+                            <h5 class="pode">${data[fi].currency} ${data[fi].discount}</h5>`
+                            price = ''
+                        }
+
+
+                        if (fil.includes('.mp4') | fil.includes('.mp3') | fil.includes('.mkv')){
+                        $('.f-post').append(`
+                        <div class="singel-result infinite-item">
+                            <a href="/${data[fi].id}" class="search-item-result">
+                                <span class="">
+                                    <div class="carousel-inner" role="listbox">
+                                          <video class="vid tag-img-post lazy" id="vid${data[fi].id}" loop>
+                                            <source src="/media/${data[fi].file}" type="video/mp4">
+                                          </video>
+                                    </div>
+                                    <div class="m-1">
+                                    ${price}
+                                    ${discount}
+                                    </div>
+                                </span>
+                            </a>
+                        </div>`)}
+                        else{
+                        $('.f-post').append(`
+                        <div class="singel-result infinite-item">
+                            <a href="/${data[fi].id}" class="">
+                                <span class="">
+                                    <div class="carousel-inner" role="listbox">
+                                       <img class="img-fluid tag-img-post" loading="lazy" src="/media/${data[fi].file}" >
+                                    </div>
+                                    <div class="m-1">
+                                    ${price}
+                                    ${discount}
+                                    </div>
+                                </span>
+                            </a>
+                        </div>`)
+                        }
+                        }
+
+                        else if (filter.value == 'tag'){
+                        let fil = `${data[fi].file}`
+
+                        console.log('tagdiscount = ',tagdiscount)
+                        console.log('discount = ',data[fi].discount)
+                        console.log('tagprice = ',tagprice)
+                        console.log('price = ',data[fi].price)
+
+                        if(data[fi].price === null){tagprice = `<h6 class=""></h6>`;}
+                        else{
+                            tagprice = `<h5 class="pode">${data[fi].currency} ${data[fi].price}</h5>`
+                            tagdiscount = ''
+                        }
+
+                        if(data[fi].discount === null){tagdiscount = `<h6 class=""></h6>`
+                        }
+                        else {tagdiscount = `
+                            <h6 class="pode del"><del>${data[fi].currency} ${data[fi].price}</del></h6>
+                            <h5 class="pode">${data[fi].currency} ${data[fi].discount}</h5>`
+                            tagprice = ''
+                        }
+
+                        if (fil.includes('.mp4') | fil.includes('.mp3') | fil.includes('.mkv')){
+                        $('.f-tag').append(`
+                        <div class="singel-result infinite-item">
+                            <a href="/${data[fi].id}" class="search-item-result">
+                                <span class="">
+                                    <div class="carousel-inner" role="listbox">
+                                          <video class="vid tag-img-post lazy" id="vid${data[fi].id}" loop>
+                                            <source src="/media/${data[fi].file}" type="video/mp4">
+                                          </video>
+                                    </div>
+                                    <div class="m-1">
+                                    ${tagprice}
+                                    ${tagdiscount}
+                                    </div>
+                                </span>
+                            </a>
+                        </div>`)}
+                        else{
+                        $('.f-tag').append(`
+                        <div class="singel-result infinite-item">
+                            <a href="/${data[fi].id}" class="">
+                                <span class="">
+                                    <div class="carousel-inner" role="listbox">
+                                       <img class="img-fluid tag-img-post" loading="lazy" src="/media/${data[fi].file}" >
+                                    </div>
+                                    <div class="m-1">
+                                    ${tagprice}
+                                    ${tagdiscount}
+                                    </div>
+                                </span>
+                            </a>
+                        </div>`)
+                        }
+                        }
+
+                        else if (filter.value == 'user'){
+                        $('.f-user').append(`
+                            <div class="singel-result infinite-item">
+                            <a href="/${data[fi].username}" class="search-item-result">
+                                <span class="d-flex">
+                                    <span>
+                                        <img class="pro-img" src="/media/${data[fi].profile__profileImage}" alt="">
+                                    </span>
+
+                                    <span>
+                                        <b>${data[fi].name}</b><br>
+                                        <small class="un username" style="text-align: left; float: left;">${data[fi].username}</small>
+                                    </span>
+                                </span>
+                            </a>
+                            </div>
+                            <hr>`)
+                        }
+                        }
+                        window.scrollTo(0, document.body.scrollHeight);
+                        $('#loadmorebtn').show()
+                        $('#loader').hide()
+
+                }
+                window.scrollTo(0, document.body.scrollHeight);
+                page_number = page_number + 1;
+                $("#page_number").attr('value', page_number);
+                    videos = document.querySelectorAll("video");
+                    playPauseVideo(videos)
+
+                }
+        })
+
+        return false;
+});
+ // end of document ready
+}(jQuery)); // end of jQuery name space
+
+}
+
+
+</script>

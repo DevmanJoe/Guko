@@ -1,0 +1,110 @@
+{% include 'base.html' %}
+{% load static %}
+{% load custom_tag %}
+{% load humanize %}
+
+{% block style %}
+<style>
+
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+    <div class="ro">
+        <div class="left-side"></div>
+
+        <div class="main-post">
+
+            {% if suggestion_list %}
+            <div class="suggestion_list">
+
+                <div class="">
+                    <h2 class="ta-c">Suggestions For You</h2>
+                    <br>
+                    <div class="infinite-container">
+                        {% for s in suggestion_list %}
+                        <div class="d-flex flex-direction-column sug-details mt-3 infinite-item">
+                        <div class="sugg-div">
+                            <span class="user-sugg ">
+                                <span><img class="profile-img" src="{{ s.profileImage.url }}" ></span>
+                                <span class="">
+                                    <span class="sug-fullname mt-3">{{s.user.name}}</span><br>
+                                    <small class="sug-username">@{{s.user.username}}</small>
+                                </span>
+                            </span>
+                            <span class="">
+                               <button  class="follow-btn follow" name="follow" onclick="follow_user(this,'{{s.user.username}}')" type="submit" id="foll">
+                                    Follow
+                                </button>
+                            </span>
+                        </div>
+                        {% if s.bio %}
+                            <div>
+                                <span><small class="sug-bio">{{s.bio}}</small></span>
+                            </div>
+                        {% endif %}
+                        </div>
+                        {% empty %}
+                            <h2 class="empty">No Suggestions</h2>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+            {% endif %}
+
+            <div class="ta-c">
+                  {% if suggestion_list.has_next %}
+                    <a class="infinite-more-link" href="?page={{ suggestion_list.next_page_number }}">
+                        <div class="spinner-border text-dark" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </a>
+                  {% endif %}
+
+                    <div class="loading" style=""></div>
+
+                </div>
+
+        </div>
+
+        <div class="right-side ml-4">
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/jquery.waypoints.min.js' %}" ></script>
+<script src="{% static 'js/infinite.min.js' %}" ></script>
+<script src="{% static 'js/jwpi.js' %}" ></script>
+<script>
+function follow_user(e, username) {
+
+var fow = e.parentElement
+
+if (fow.innerText == 'Unfollow'){fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Unfollow</button>`}
+
+else if (fow.innerText == 'Follow'){fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Follow</button>`}
+
+$.ajax({
+    type: 'POST',
+    url: `account/userfollow/${username}`,
+    data:{
+        csrfmiddlewaretoken:'{{ csrf_token }}',
+    },
+    dataType: "json",
+    success: function (data) {
+        if (data.can_follow == false){
+        fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Follow</button>`
+        }else if (data.can_follow == true){
+        fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Unfollow</button>`
+        }
+    }
+})
+
+}
+
+</script>
+
+{% endblock %}

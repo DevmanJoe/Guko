@@ -1,0 +1,403 @@
+{% extends 'base.html' %}
+{% load custom_tag %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .rounded-circle{
+    width: 50px;
+    height: 50px;
+    }
+    .noti-card{
+    background-color: var(--grey);
+    }
+    .topca{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    }
+    .read{
+        background-color: var(--white);
+    }
+    a {
+        text-decoration: none;
+    }
+    @media (max-width: 515px){
+    .card{
+        margin: 0px;
+        padding: 0px;
+        overflow-x: hidden;
+    }
+    .container{
+        margin: 0px;
+        padding: 0px;
+        overflow-x: hidden;
+   }
+    .delete{
+        float: right;
+        margin-right: 0px;
+        padding-right: 0px;
+    }
+}
+.cd{
+    position: absolute;
+    right: 0px;
+    float: right;
+}
+</style>
+
+
+<div class="container-fluid">
+
+<div class="ro">
+    <div class="left-side"></div>
+
+    <div class="main-posts">
+    <div class="infinite-container">
+
+    <div class="p-3 m-3 topca">
+
+        <a href="{% url 'readall-notifications' %}" class="btn btn-secondary" style="">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" class="bi bi-check-circle" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+              <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
+            </svg>
+            <small class="text-white">Mark all as read</small>
+            </a>
+
+        <a href="{% url 'deleteall-notifications' %}" class="ml-4 btn btn-danger">
+
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white"
+             class="bi bi-trash" viewBox="0 0 16 16">
+            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+            <path fill-rule="evenodd"
+                  d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+        </svg> <small class="text-white">Delete all </small>
+      </a>
+
+    </div>
+
+    {% for notification in notifications %}
+
+
+    {% if notification.notification_type == 5 %}
+    <div class="noti-card notification infinite-item border-bottom mt-2"  id="{{ notification.id }}cabo">
+        <div class="d-flex {% if notification.is_read %}read{% endif %}">
+           <a href="{% url 'read-notification' notification.id %}" id="{% url 'post-detail' notification.post.pk %}"  class="re" style="">
+            <div class="d-flex" style="">
+                <div class="">
+                    <img src="{{ notification.sender.profile.profileImage.url }}" alt="Placeholder image"
+                    style="" class="rounded-circle  m-2">
+                </div>
+
+                <div class="content">
+
+                     {% if request.user == notification.sender.profile.user %}
+                        <strong class="sug-fullname">You</strong>
+                        <small class="text-post">Replied to your comment</small>
+
+                        {% else %}
+                        <strong class="sug-fullname">{{ notification.sender.profile.user.name }}</strong>
+                        <small class="un">@{{ notification.sender.username }}</small>
+                        <p class="text-post">Replied to your comment</p>
+
+                        {% endif %}
+
+                    <small>{{ notification.date }} </small>
+                </div>
+            </div>
+           </a>
+            <div class="col" style="">
+                <a href="{% url 'delete-notification' notification.id %}" id="{{ notification.id }}" class="delete m-2" style="text-decoration: none; float: right;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-trash un" viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+              </a>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+
+
+    {% if notification.notification_type == 6 %}
+    <div class="noti-card notification infinite-item border-bottom mt-2"  id="{{ notification.id }}cabo">
+        <div class="d-flex {% if notification.is_read %}read{% endif %}">
+           <a href="{% url 'read-notification' notification.id %}" id="{% url 'post-detail' notification.post.pk %}"  class="re" style="">
+            <div class="d-flex" style="">
+                <div class="">
+                    <img src="{{ notification.sender.profile.profileImage.url }}" alt="Placeholder image"
+                    style="" class="rounded-circle  m-2">
+                </div>
+
+                <div class="content">
+
+                     {% if request.user == notification.sender.profile.user %}
+                        <strong class="sug-fullname">You</strong>
+                        <span class="text-post">Added your post as favourite</span><br>
+
+                        {% else %}
+                        <strong class="sug-fullname">{{ notification.sender.profile.user.name }}</strong>
+                        <small class="un">@{{ notification.sender.username }}</small>
+                        <p class="text-post">Added your post as favourite</p>
+
+                        {% endif %}
+
+                    <small>{{ notification.date }} </small>
+                </div>
+            </div>
+           </a>
+            <div class="col" style="">
+                <a href="{% url 'delete-notification' notification.id %}" id="{{ notification.id }}" class="delete m-2" style="text-decoration: none; float: right;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-trash un" viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+              </a>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+
+
+    {% if notification.notification_type == 2 %}
+    <div class="noti-card notification infinite-item border-bottom mt-2"  id="{{ notification.id }}cabo">
+        <div class="d-flex {% if notification.is_read %}read{% endif %}">
+           <a href="{% url 'read-notification' notification.id %}" id="{% url 'post-detail' notification.post.pk %}"  class="re" style="">
+            <div class="d-flex" style="">
+                <div class="">
+                    <img src="{{ notification.sender.profile.profileImage.url }}" alt="Placeholder image"
+                    style="" class="rounded-circle  m-2">
+                </div>
+
+                <div class="content">
+                {% if request.user == notification.sender.profile.user %}
+                <strong class="sug-fullname">You</strong>
+                <span class="text-post">Commented on your post</span><br>
+
+                {% else %}
+                <strong class="sug-fullname">{{ notification.sender.profile.user.name }}</strong>
+                <small class="un">@{{ notification.sender.username }}</small>
+                <p class="text-post">Commented on your post</p>
+
+                {% endif %}
+
+                <small>{{ notification.date }} </small>
+
+                </div>
+            </div>
+           </a>
+            <div class="col" style="">
+                <a href="{% url 'delete-notification' notification.id %}" id="{{ notification.id }}" class="delete m-2" style="text-decoration: none; float: right;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-trash un" viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+              </a>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+
+
+    {% if notification.notification_type == 4 %}
+    <div class="noti-card notification infinite-item border-bottom mt-2"  id="{{ notification.id }}cabo">
+        <div class="d-flex {% if notification.is_read %}read{% endif %}">
+            <a href="{% url 'read-notification' notification.id %}" id="{% url 'post-detail' notification.post.pk %}"  class="re" style="">
+                <div class="d-flex" style="">
+                    <div class="">
+                        <img src="{{ notification.sender.profile.profileImage.url }}" alt="Placeholder image"
+                        style="" class="rounded-circle  m-2">
+                    </div>
+
+                    <div class="content">
+                         {% if request.user == notification.sender.profile.user %}
+                        <strong class="sug-fullname">You</strong>
+                        <span class="text-post">added a new post</span><br>
+
+                        {% else %}
+                        <strong class="sug-fullname">{{ notification.sender.profile.user.name }}</strong>
+                        <small class="un">@{{ notification.sender.username }}</small>
+                        <p class="text-post">Added a new post</p>
+
+                        {% endif %}
+
+                        <small>{{ notification.date }}</small>
+                    </div>
+                </div>
+            </a>
+            <div class="col" style="">
+            <a href="{% url 'delete-notification' notification.id %}" id="{{ notification.id }}" class="delete m-2" style="text-decoration: none; float: right;">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-trash un" viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+              </a>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+
+
+
+    {% if notification.notification_type == 3 %}
+    <div class="noti-card notification infinite-item border-bottom mt-2"  id="{{ notification.id }}cabo">
+        <div class="d-flex {% if notification.is_read %}read{% endif %}">
+            <a href="{% url 'read-notification' notification.id %}" id="{% url 'profile' notification.sender.username %}"  class="re" style="">
+            <div class="d-flex" style="">
+                <div class="">
+                    <img src="{{ notification.sender.profile.profileImage.url }}" alt="Placeholder image"
+                    style="" class="rounded-circle  m-2">
+                </div>
+
+                <div class="content">
+                    <strong class="sug-fullname">{{ notification.sender.name }}</strong>
+                    <small class="un">@{{ notification.sender.username }}</small>
+
+                    <p class="text-post"> Followed you</p>
+
+                    <small>{{ notification.date }}</small>
+                </div>
+            </div>
+            </a>
+            <div class="col" style="">
+            <a href="{% url 'delete-notification' notification.id %}" id="{{ notification.id }}" class="delete m-2" style="text-decoration: none; float: right;">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-trash un" viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+              </a>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+
+
+    {% if notification.notification_type == 1 %}
+    <div class="noti-card notification infinite-item border-bottom mt-2 mb-2"  id="{{ notification.id }}cabo">
+        <div class="d-flex {% if notification.is_read %}read{% endif %}">
+            <a href="{% url 'read-notification' notification.id %}" id="{% url 'post-detail' notification.post.pk %}"  class="re" style="">
+                <div class="d-flex" style="">
+                    <div class="">
+                        <img src="{{ notification.sender.profile.profileImage.url }}" alt="Placeholder image"
+                        style="" class="rounded-circle  m-2">
+                    </div>
+                    <div class="content">
+                         {% if request.user == notification.sender.profile.user %}
+                        <strong class="sug-fullname">You</strong>
+                        <span class="text-post">liked your post</span><br>
+
+                        {% else %}
+                        <strong class="sug-fullname">{{ notification.sender.profile.user.name }}</strong>
+                        <small class="un ">@{{ notification.sender.profile.user.username }}</small>
+
+                        <p class="text-post"> liked your post</p>
+                        {% endif %}
+
+                        <small class="">{{ notification.date }}</small>
+                    </div>
+                </div>
+            </a>
+            <div class="col" style="">
+            <a href="{% url 'delete-notification' notification.id %}" id="{{ notification.id }}" class="delete m-2" style="text-decoration: none; float: right;">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-trash un" viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+              </a>
+            </div>
+      </div>
+    </div>
+
+    {% endif %}
+
+    {% empty %}
+        <h2 class="empty">No Notifications</h2>
+    {% endfor %}
+
+
+    </div>
+    </div>
+
+    <div class="right"></div>
+</div>
+
+</div>
+
+
+<div class="ta-c">
+         {% if notifications.has_next %}
+    <a class="infinite-more-link" href="?page={{ notifications.next_page_number }}">
+        <div class="spinner-border text-dark" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </a>
+  {% endif %}
+
+    <div class="loading" style="display: none;"></div>
+  </div>
+    <script src="{% static 'js/jquery.waypoints.min.js' %}" ></script>
+<script src="{% static 'js/infinite.min.js' %}" ></script>
+<script src="{% static 'js/jwpi.js' %}" ></script>
+
+<script>
+
+(function($){
+    $(document).on('click', '.delete', (e) => {
+    e.preventDefault()
+
+    console.log(e)
+    console.log(`${e.currentTarget.id}cabo`)
+
+    id = e.currentTarget.id
+
+        $.ajax({
+            url: `${e.currentTarget.href}`,
+            type: "POST",
+            data: {
+                'csrfmiddlewaretoken': '{{ csrf_token }}',
+            },
+            success: (d) => {
+            if (d.deleted == 'good'){
+                $(`#${e.currentTarget.id}cabo`).remove();
+                $(`#${e.currentTarget.id}cabo`).hide();
+                }
+            }
+
+        })
+        return false;
+    });
+}(jQuery));
+
+
+$(document).on('click', '.re', function(e) {
+e.preventDefault();
+var id = e.currentTarget.id
+$.ajax({
+    type: 'POST',
+    url: `${e.currentTarget.href}`,
+    data: {
+        'csrfmiddlewaretoken': '{{ csrf_token }}',
+    },
+    dataType: "json",
+    success: function (data) {
+    if (data.read == 'read notifications') {
+        window.location.href = `${id}`
+    }
+    }
+})
+
+})
+
+</script>
+
+{% endblock %}

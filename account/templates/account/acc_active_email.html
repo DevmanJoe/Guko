@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+{% autoescape off %}
+{% load static %}
+
+<div class="main" style="display: grid; grid-template-columns: 5% 90% 5%; ">
+
+    <div class="lef"></div>
+
+<div class="cen" style="padding: 10px; font-size: 20px;">
+<center>
+<img src="https://{{domain}}/static/images/tlok-logo.png" style=" height: 100px; width: 100px; border-radius: 6em;">
+
+    <h2 style="color: #BA55D3;">Tlok</h2>
+</center>
+<p>Hi {{ user.username }} welcome to Tlok</p>
+
+<p>
+Please click on the link to confirm your registration to tlok,
+    <br>
+    https://{{ domain }}{% url 'account:activate' uidb64=uid token=token %}
+    <br><br>
+
+If you think, it's not you, then just ignore this email.
+<br><br>
+thanks for signing up
+</p>
+
+<p>Don't forget that we love you that's why we are here to help your business</p>
+
+{% endautoescape %}
+
+
+</div>
+    <div class="rig"></div>
+    </div>
+</body>
+</html>

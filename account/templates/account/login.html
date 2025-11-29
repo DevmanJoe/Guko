@@ -1,0 +1,309 @@
+{% load crispy_forms_tags %}
+{% load static %}
+
+<html lang="en">
+<head>
+     <link rel="shortcut icon" type="image/png" href="{% static 'images/tlok-logo.png' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>login</title>
+<!-- CSS only -->
+</head>
+<link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+<script src="{% static 'js/jquery-3.6.0.js' %}"></script>
+
+<style>
+:root {
+ --primary-color: rgb(255, 92, 92);
+ --white: rgb(251,251,251);
+ --username: #5b7083;
+ --dark: rgb(40,40,40);
+ --grey: #EFF3F4;
+ --lightgrey: rgb(250,250,250);
+}
+
+[data-theme='dark'] {
+--username: rgb(200,200,200);
+  --primary-color: #BA55D3;
+ --white: rgb(251,251,251);
+ --dark: #fff;
+ --grey: rgb(60,60,60);
+ --lightgrey: rgb(30,30,30);
+}
+
+*{
+	text-decoration: none;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+	font-family: 'Open Sans', sans-serif, Roboto,Helvetica,'Poppins',Arial,sans-serif,-apple-system,BlinkMacSystemFont;
+	margin: 0;
+}
+
+.link{
+    color: #F99E7E;
+}
+
+.link:hover{
+   color: #F99E7E;
+}
+
+a{text-decoration: none; color: inherit;}
+
+a:hover{text-decoration: none; color: inherit;}
+
+svg:not([class="eye"]){cursor: pointer;}
+
+html, body{
+  font-family: 'Open Sans', sans-serif, Roboto,Helvetica,'Poppins',Arial,sans-serif,-apple-system,BlinkMacSystemFont;
+  font-weight: 400;
+  font-size: 16px;
+  -ms-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--lightgrey);
+  color: var(--dark);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+}
+
+a{
+    text-decoration: none;
+}
+
+.ro{
+    display: flex;
+    justify-content: center;
+    width: 0 50%;
+	width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.loimg{
+    height: 80px; width: 80px; border-radius: 10em;
+}
+
+.help-block{
+    color: red;
+    font-size: small;
+    font-weight: small;
+}
+
+li{
+    color: green;
+    font-size: small;
+    font-weight: smaller;
+    display: none;
+}
+
+ul {
+  list-style-type: none;
+  margin: 5px;
+  padding: 0;
+  display: none;
+
+}
+
+.co2{
+width: 100%;
+height: 100%;
+padding: 10px;
+text-align: center;
+overflow-y: auto;
+}
+
+.ca{
+width: 100%;
+height: 100%;
+padding: 10px;
+text-align: center;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+
+#preloader{
+height: 100vh;
+width: 100%;
+position: fixed;
+left: 0;
+top: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 100;
+background: rgb(240,240,240);
+}
+
+#preloader::after{
+content: "";
+width: 60px;
+height: 60px;
+border: 5px solid #ee88ff;
+border-top-color: #F99E7E;
+border-radius: 100%;
+animation: loading 0.75s ease infinite;
+}
+
+@keyframes loading{
+   from {transform: rotate(0turn)}
+   to {transform: rotate(1turn)}
+}
+
+.upfo{
+  background-color: #F99E7E;
+  margin-bottom: 1em;
+  font-size: 16px;
+  color: var(--white);
+  font-weight: 400;
+  outline: none;
+  height: 50px;
+  padding: 5px;
+  width: 100%;
+  border: none;
+  border-radius: 100px;
+  transition: all 0.5s ease;
+}
+.upfo:hover, .upfo:focus{
+    background-color: #F99E7E;
+    color: var(--white);
+}
+
+input:not([type="checkbox"]):focus{
+  background: var(--grey);
+  color: var(--dark);
+  border: .1px solid rgba(0,0,0, 0.2);
+}
+
+input:not([type="checkbox"]){
+  font-size: 15px;
+  color: var(--dark);
+  font-weight: 400;
+  outline: none;
+  height: 48px;
+  padding: 0 60px 0 60px;
+  width: 350px;
+  border: .1px solid rgba(0,0,0, 0.2);
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  background: var(--grey);
+}
+
+.pass{
+position: absolute;
+top: 50%;
+right: 20px;
+transform: translateY(-50%);
+font-size: 22px;
+color: #969eaa;
+cursor: pointer;
+height: 35px;
+width: 20%;
+margin-top: 5px;
+z-index: 500;
+}
+
+.pass svg{
+  font-size: 18px;
+  line-height: 1;
+  transition: color 0.3s ease-in-out;
+  z-index: 500;
+}
+
+.logo-text{
+  font-family: Dublin, Rocket, Roboto,Helvetica,'Poppins',Arial,sans-serif,-apple-system,BlinkMacSystemFont;
+  font-weight: 900;
+  font-size: 40px
+}
+
+@media (max-width: 696px){
+.co2{
+width: 100%;
+height: 100%;
+padding: 5px;
+}
+
+}
+
+</style>
+
+
+<body>
+
+<div id="preloader"></div>
+
+<div class="ro">
+
+    <div class="co2">
+        <div class="ca" >
+            <form method="POST" enctype="multipart/form-data" class="">
+            <div class="d-flex justify-content-center">
+                <h1 class="mt-4 logo-text">GUKO</h1>
+            </div>
+            {% csrf_token %}
+            {% include 'includes/bs4_form_all.html' with form=form %}
+
+            <div class="form-group">
+                <button class="upfo" type="submit" style="">Sign In</button>
+                <small class="form-text text-muted">Don't have an account  <a href="{% url 'account:register' %}" class="link">sign up</a></small>
+                <small class="form-text text-muted mb-5"><a href="{% url 'account:password_reset' %}" class="link">Reset password</a></small>
+            </div>
+        </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme) {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+}
+
+{% if messages %}
+{% for message in messages %}
+
+var msg = '{{ message }}'
+$(`#id_${msg}`).attr('class', 'form-control is-invalid')
+$(`.id_${msg}`).append(`<small class=" invalid-feedback">${msg} is wrong</small>`)
+
+{% endfor %}
+{% endif %}
+</script>
+<script>
+
+$(document).ready(function (){
+    var loader = document.querySelector("#preloader")
+    loader.style.display = 'none'
+    loader.remove()
+
+    $('.id_password').append(`<span class="pass">
+    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480.18-311Q559-311 614-366.18q55-55.17 55-134Q669-579 613.82-634q-55.17-55-134-55Q401-689 346-633.82q-55 55.17-55 134Q291-421 346.18-366q55.17 55 134 55Zm-.12-101q-36.64 0-62.35-25.65T392-499.94q0-36.64 25.65-62.35T479.94-588q36.64 0 62.35 25.65T568-500.06q0 36.64-25.65 62.35T480.06-412ZM480-157q-163 0-294.5-95T-5-500q59-153 190.5-248T480-843q163 0 294.5 95T965-500q-59 153-190.5 248T480-157Zm0-343Zm.09 222q112.91 0 207.2-60.54Q781.58-399.08 832-500q-50.42-100.92-144.8-161.46Q592.82-722 479.91-722t-207.2 60.54Q178.42-600.92 128-500q50.42 100.92 144.8 161.46Q367.18-278 480.09-278Z"/>see</svg>
+    </span>`)
+
+    document.querySelector('.pass').addEventListener("click", function () {
+    const passwordField = document.querySelector('#id_password');
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+        $('.pass').html(`<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M658-438 550-546q2-12-8.5-23t-23.5-9L418-678q14-5 30.5-8t31.8-3q79.62 0 134.16 54.54Q669-579.92 669-500.3q0 13.3-2.5 30.8T658-438Zm155 156-85-86q31-27 56.5-58t48.5-74q-53-100-145.09-161t-208.35-61Q451-722 428-719q-23 3-43 8l-96-96q42-17 91.62-26.5Q430.24-843 480-843q162 0 292.69 91.99T965-500q-23 64-64 120.5T813-282ZM783-27 628-181q-33 12-69.5 18t-78.5 6q-163 0-294-92.5T-5-500q19-52 51.5-101t71.5-90L11-798l74-74 771 772-73 73ZM205-608q-26 29-43 52t-34 56q50.29 102.08 142.96 162.04Q363.63-278 480-278q8 0 20-.5t29-3.5l-28-31q-5 1-10.29 1.5-5.29.5-10.71.5-79.75 0-134.37-54.63Q291-420.25 291-500q0-4.42-.5-9.71-.5-5.29.5-11.29l-86-87Zm352 69Zm-191 94Z"/>no see</svg>`)
+      } else {
+        passwordField.type = "password";
+        $('.pass').html(`<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480.18-311Q559-311 614-366.18q55-55.17 55-134Q669-579 613.82-634q-55.17-55-134-55Q401-689 346-633.82q-55 55.17-55 134Q291-421 346.18-366q55.17 55 134 55Zm-.12-101q-36.64 0-62.35-25.65T392-499.94q0-36.64 25.65-62.35T479.94-588q36.64 0 62.35 25.65T568-500.06q0 36.64-25.65 62.35T480.06-412ZM480-157q-163 0-294.5-95T-5-500q59-153 190.5-248T480-843q163 0 294.5 95T965-500q-59 153-190.5 248T480-157Zm0-343Zm.09 222q112.91 0 207.2-60.54Q781.58-399.08 832-500q-50.42-100.92-144.8-161.46Q592.82-722 479.91-722t-207.2 60.54Q178.42-600.92 128-500q50.42 100.92 144.8 161.46Q367.18-278 480.09-278Z"/>see</svg>`)
+      }
+    });
+
+
+})
+
+</script>
+
+</body>
+</html>

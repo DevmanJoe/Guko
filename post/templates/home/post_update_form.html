@@ -1,0 +1,640 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% load custom_tag %}
+{% block content %}
+
+<style>
+
+.ro{
+    display: grid;
+    grid-template-columns: 25% 55% 20%;
+    gap: 5px;
+}
+
+
+.img-sell{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-bottom: 30px;
+    padding: 5px 20px 0 20px;
+}
+
+.form-div{
+    border: 1px solid #F99E7E;
+    border-radius: 10px;
+    background: var(--grey);
+    margin-bottom: 30px;
+  height: 250px;
+  width: 410px;
+}
+
+#id_cate{
+  height: 35px;
+  width: 100%;
+  margin-bottom : 20px;
+  outline: none;
+  border: none;
+  transition: all 0.5s ease;
+  background: var(--grey);
+  color: var(--dark);
+}
+
+.sell, #id_file{
+cursor: pointer;
+}
+
+
+
+.dsc{
+  font-size: 16px;
+  color: var(--dark);
+  font-weight: 400;
+  outline: none;
+  height: 180px;
+  padding: 20px 20px 100px 20px;
+  width: 400px;
+  border: none !important;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  background: var(--grey);
+  resize: none;
+}
+
+#action-icon{
+color: var(--dark);
+background-color: var(--grey);
+}
+
+.upfo{
+  background-color: #F99E7E;
+  margin-bottom: 1em;
+  font-size: 16px;
+  color: var(--white);
+  font-weight: 400;
+  outline: none;
+  height: 48px;
+  padding: 5px;
+  width: 400px;
+  border: none;
+  border-radius: 100px;
+  transition: all 0.5s ease;
+}
+.upfo:hover, .upfo:focus{
+    background-color: #F99E7E;
+    color: var(--white);
+}
+
+
+.asteriskField{
+    color: #F99E7E;
+}
+
+.progress {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  background-color: #e9ecef;
+  border-radius: 0.25rem;
+  width: 90%;
+  border: 2px solid darkblue;
+}
+
+.progress-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  background-color: #0d6efd;
+  transition: width 0.6s ease;
+}
+
+
+#si{
+    display: none;
+    width: 300px;
+    height: 300px;
+    border-radius: 10px;
+}
+
+#sic{
+background: #F99E7E; color: white; border-radius: 100%; font-size: 23px; text-align: center; display: none;
+position: relative; width: 30px; height: 30px; cursor: pointer;
+}
+
+#action-icon{
+position: absolute;
+top: 0px;
+right: 0;
+border-radius: 100%;
+float: right;
+background: var(--grey);
+color: var(--dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar {
+    transition: none;
+  }
+}
+
+.progress-bar-animated {
+  -webkit-animation: 1s linear infinite progress-bar-stripes;
+  animation: 1s linear infinite progress-bar-stripes;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar-animated {
+    -webkit-animation: none;
+    animation: none;
+  }
+}
+
+.progress-bar-fill{
+    height: 100%;
+    width: 0%;
+    background: #F99E7E;
+    color: white;
+    display: flex;
+    align-items: center;
+    transition; width 0.25%;
+}
+.progress-bar-text{
+    margin-left: 10px;
+    font-weight: bold;
+}
+#progressBar{
+    height: 30%;
+    width: 100%;
+    display: none;
+}
+
+#preview{
+width: auto;
+height: auto;
+float: left;
+}
+
+#jo{
+height: 100%;
+width: 100%;
+}
+
+.container{
+position: relative;
+}
+
+#pre{
+border-radius: 15px;
+padding: 10px;
+}
+
+.space{
+    height: 250px;
+    width: 100%;
+    visibility: hidden;
+}
+.moda {
+  gap: 0.4rem;
+  width: 90%;
+  padding: 30px;
+  height: 40%;
+  overflow-x: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--lightgrey);
+  border: .1px solid rgba(0,0,0, 0.1);
+  border-radius: 15px;
+  z-index: 1000;
+}
+
+.moda label {
+}
+
+.btn-close {
+  padding: 10px;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+  background-color: var(--dark);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1;
+}
+.hidden{
+  display: none;
+}
+
+
+@media (max-width: 850px) {
+
+.right-side{
+display: none;
+}
+
+.ro{
+    display: grid;
+    grid-template-columns: 15% 80% 5%;
+    gap: 14px;
+}
+
+}
+
+@media (max-width: 750px) {
+.right-side{
+display: none;
+}
+}
+
+@media (max-width: 600px) {
+
+.ro{
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 5px;
+}
+
+
+.upfo{
+  background-color: #F99E7E;
+  margin-bottom: 1em;
+  font-size: 16px;
+  color: var(--white);
+  font-weight: 400;
+  outline: none;
+  height: 50px;
+  padding: 5px;
+  width: 100%;
+  border: none;
+  border-radius: 100px;
+  transition: all 0.5s ease;
+}
+
+
+.form-div{
+    border-radius: 10px;
+    background: var(--grey);
+    margin-bottom: 30px;
+  height: 250px;
+  width: 100%;
+}
+
+.dsc{
+  font-size: 16px;
+  color: var(--dark);
+  font-weight: 400;
+  outline: none;
+  height: 180px;
+  padding: 20px 20px 100px 20px;
+  width: 100%;
+  border: none !important;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  background: var(--grey);
+  resize: none;
+}
+
+}
+
+</style>
+
+
+<div class="container-fluid mt-3">
+    <div class="ro">
+        <div class="left-side"></div>
+
+        <div class="main-posts m-2 ml-2">
+            <form action="{% url 'post-update' post.id %}" method="POST" enctype="multipart/form-data" id="pform">
+                {% csrf_token %}
+
+                <div class="form-div">
+                        {{ form.content }}
+                        <div class="img-sell">
+                            <div id="div_id_file" class="mr-2 pr-2" >
+                                <label for="id_file" class="">
+                                    <span class="p-2 img-form">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor" class="bi-image" viewBox="0 0 16 16">
+                                            <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                                            <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
+                                        </svg>
+                                    </span>
+                                </label>
+                                <input type="file" name="file" accept="image/jpg,image/png,image/jpng,image/jpeg,video/mp4,video/mp3" class="fileinput d-none" multiple id="id_file">
+                            </div>
+                        </div>
+                    </div>
+
+                <div id="error" style=""></div>
+
+                    <div class="hicon">
+                    <div class="d-flex justify-content-start align-items-center" style="z-index: 100;">
+                        <span class="m-2" id="sic"
+                          style="">&times;</span><br>
+                        <span>
+                           <img src="#" style="" id="si">
+                        </span>
+                    </div>
+                    <br>
+                    <div class="mb-1" id="pview">
+                        {% for m in mag %}
+                        {% if m.file__file|slice:"-3:" == 'mp4' or m.file__file|slice:"-3:" == 'mp3' or m.file__file|slice:"-3:" == 'mkv' %}
+                        <video controls preload="metadata" style="border-radius: 15px; height: 90px; width: 90px; margin: 10px;" src="/media/{{m.file__file}}" class="card-img img-fluid vio" ></video>
+                        {% else %}
+                        <img class="card-img img-fluid" alt="img" src="/media/{{m.file__file}}" style="border-radius: 15px; height: 80px; width: 80px; margin: 10px;">
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    </div>
+
+                    <div class="moda hidden" tabindex="-1">
+                        <div class="" id="jo" style="">
+                            <p id="pre">
+                            <div class="progress" id="progressBar">
+                                <div class="progress-bar-fill">
+                                    <span class="progress-bar-text">0%</span><br>
+                                </div>
+                            </div>
+                            </p>
+                            <div id="canc" class="m-3 btn btn-danger white" style="display: none;" >cancle upload</div>
+                        </div>
+                    </div>
+
+                    <div class="overlay hidden"></div>
+
+                    <button class="btn form-control mb-5 upfo upload text-white d-flex justify-content-center " type="submit" >
+                        <svg xmlns="http://www.w3.org/2000/svg" height="35" fill="#fff" class="pb-1" viewBox="0 -960 960 960" width="35"><path d="M427.667-325.333v-302.668l-108 109-75-74.333L480-828.667l235.333 235.333-75 74.333-108-109v302.668H427.667ZM236.666-132q-43.7 0-74.183-30.483Q132-192.966 132-236.666V-372h104.666v135.334h486.668V-372h105.333v135.334q0 43.666-30.679 74.166T723.334-132H236.666Z"/></svg>
+                        <i class="mt-2">Upload</i>
+                    </button>
+                        <div class="mt-4"><br> <p></p></div>
+            </form>
+        </div>
+
+        <div class="right-side ml-3"></div>
+    </div>
+</div>
+
+<script>
+
+
+ $(document).on('click', '#preview', (e) => {
+$('#si').attr("src", e.target.currentSrc)
+sic.style.display = 'block'
+ si.style.display = 'block'
+})
+
+
+$(document).on('click', '#sic', (e) => {
+sic.style.display = 'none'
+si.style.display = 'none'
+})
+
+
+var error = document.getElementById('error')
+var btn = document.getElementById('btn')
+var preview = document.getElementById('preview')
+var pview = document.getElementById('pview')
+var input = document.getElementById('id_file')
+
+var fileArr = [];
+
+$(document).on("change", "#id_file", function (e){
+if (fileArr.length > 0) fileArr = [];
+$('#pview').html("");
+$('#error').html("");
+var files = input.files;
+
+    if(files.length == 0){
+        document.querySelector('.upfo').setAttribute("disabled", null)
+        document.querySelector('.upfo').classList.add('disabled');
+    }
+    else if(files.length > 0){
+        document.querySelector('.upfo').style.color = '#BF00FF'
+        document.querySelector('.upfo').removeAttribute("disabled");
+        document.querySelector('.upfo').classList.remove('disabled');
+    }
+
+       for (fi = 0; fi < files.length; fi++) {
+
+          if (/\.(mp4)$/i.test(files[fi].name)) {
+                    window.URL = window.URL || window.webkitURL;
+
+                        var video = document.createElement('video');
+                        video.preload = 'metadata';
+                        video.onloadedmetadata = function (e) {
+                            window.URL.revokeObjectURL(video.src);
+
+                                    if(e.path[0].duration > 60.854603){
+                                        error.innerHTML += 'Video file should not exceed 60 seconds <br>'
+                                        error.style.display = 'block'
+                                        $('#preview').html("");
+                                        input.value = '';
+                                        return false;
+                                    }
+                        }
+                        video.src = URL.createObjectURL(files[fi]);
+
+
+          }
+      }
+
+    if(files.length > 0){
+        var checkfile = /(\.png|\.jpg|\.jpeg|\.jpng|\.mp4)$/i;
+        var filePath = input.value
+        if(files[0].size > 10485760){
+            error.innerHTML += `file should not exceed 10mb <br>`
+            error.style.display = 'block'
+            input.value = '';
+            return false;
+        }
+        else if (files.length > 6){
+            error.innerHTML += "Can't upload more than 6 files <br>"
+            error.style.display = 'block'
+            input.value = '';
+            return false;
+        }
+        else if(!checkfile.exec(filePath)){
+            error.innerHTML += 'required files are png, jpg, jpng, mp4 <br>'
+            error.style.display = 'block'
+            input.value = '';
+            return false;
+        }
+
+        var fi;
+        if (!files.length) return;
+        for (fi = 0; fi < files.length; fi++) {
+          fileArr.push(files[fi]);
+
+          var src = URL.createObjectURL(event.target.files[fi])
+
+           if (/\.(jpeg|png|jpng|jpg)$/i.test(fileArr[fi].name)) {
+            pview.innerHTML += `<div class="mb-1" id="preview" style="">
+            <div id="${fileArr.length}" style="position: relative;" ><img id="${fileArr.length}" style="border-radius: 15px; height: 80px; width: 80px; margin: 10px;" name="${fileArr.length}" src="${src}" class="card-img img-fluid" ><br>
+            <div id='action-icon' style="position: absolute; top: 0px; right: 0; border-radius: 100%; float: right;" name="${fileArr.length}" role="${fileArr[fi].name}" class='btn btn-sm' >X</div>
+            </div></div> `
+            }
+           else if (/\.(mp4)$/i.test(fileArr[fi].name)) {
+            pview.innerHTML += `<div class="mb-1" id="preview" style="">
+            <div style="position: relative;" id="${fileArr.length}"><video controls preload="metadata" id="${fileArr.length}" style="border-radius: 15px; height: 90px; width: 90px; margin: 10px;" src="${src}" class="card-img img-fluid vio" ></video><br>
+            <p id='action-icon' style="" name="${fileArr.length}" role="${fileArr[fi].name}" class='btn btn-sm' >X</p>
+            </div></div>`;
+            }
+        }
+
+
+    $('body').on('click', '#action-icon', function (pp) {
+            var na
+             na = document.getElementById(`${pp.currentTarget.name}`)
+                var divName = $(this).attr('name');
+
+                var fileName = $(this).attr('role');
+                const fiar = Array.from(files)
+
+                for (var i = 0; i < fileArr.length; i++) {
+                    if (fileArr[i].name === fileName) {
+                        fileArr.splice(i, 1);
+                    }
+                }
+
+            input.files = FileListItem(fileArr)
+
+            $(`#${divName}`).remove();
+
+            pp.preventDefault();
+        })
+            function FileListItem(file) {
+            file = [].slice.call(Array.isArray(file) ? file : arguments)
+            for (var c, b = c = file.length, d = !0; b-- && d;) d = file[b] instanceof File
+            if (!d) throw new TypeError("expected argument to FileList is File or array of File objects")
+            for (b = (new ClipboardEvent("")).clipboardData || new DataTransfer; c--;) b.items.add(file[c])
+            return b.files
+        }
+    }
+
+})
+
+</script>
+<script>
+var pric = document.querySelector('.pric')
+var content = document.getElementById('dsc')
+var sell = document.querySelector('.sell')
+
+var pview = document.getElementById('pview')
+
+sell.addEventListener('click', () => {
+
+if (pric.style.display === 'none'){
+pric.style.display = 'block'
+$('.arrow-down').html(`
+<svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="currentColor"><path d="M480-491 295-305l-95-95 280-280 281 280-95 95-186-186Z"/></svg>
+`);
+}
+
+else{
+pric.style.display = 'none'
+$('.arrow-down').html(`
+<svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="currentColor"><path d="M480-305 200-586l95-94 185 185 186-185 95 94-281 281Z"/></svg>
+`);
+}
+
+})
+</script>
+<script>
+
+var content = document.getElementById('dsc')
+
+function canc(xh){
+    xh.abort();
+}
+
+const modal = document.querySelector(".moda");
+const overlay = document.querySelector(".overlay");
+
+
+function openModal() {
+  modal.classList.remove("hidden");
+  overlay.classList.remove("hidden");
+  body.style.overflow = 'hidden'
+};
+
+
+function closeModal() {
+  modal.classList.add("hidden");
+  overlay.classList.add("hidden");
+  body.style.overflowY = 'auto'
+};
+
+
+const msgForm = document.getElementById("pform")
+    const progressBarFill = document.querySelector('#progressBar > .progress-bar-fill');
+    const progressBarText = progressBarFill.querySelector('.progress-bar-text');
+        $(document).on('submit', '#pform', function(e) {
+            openModal()
+            $('.upload').hide()
+            $('.progress').show()
+            $('#progresBar').show()
+            $('#canc').show()
+
+
+        e.preventDefault();
+        $form = $(this)
+        var formData = new FormData(this);
+          $.ajax({
+              type: $(this).attr('method'),
+              url: $(this).attr('action'),
+              data: formData,
+              xhr: function(){
+
+                  document.getElementById('canc').addEventListener('click', () => {
+                  canc(xh)
+
+                     $('.upload').show()
+                     $('.progress').hide()
+                     $('#progresBar').hide()
+                     $('#canc').hide()
+                     closeModal()
+                   })
+                    var xhr = new XMLHttpRequest();
+                      xhr.upload.addEventListener('progress', e => {
+                        const percent = e.lengthComputable ? (e.loaded / e.total) * 100: 0;
+                        progressBarFill.style.width = percent.toFixed(2) + "%";
+                        progressBarText.textContent = percent.toFixed(2) + "%";
+                    }, false);
+                    return xhr
+              },
+              contentType: false,
+              processData: false,
+              success: function(data) {
+                
+                    document.getElementById('progressBar').style.display = "block";
+                    window.location.href = "{% url 'post-detail' pk=post.pk %}"
+                    //window.history.back()
+
+              }
+          });
+          return false;
+        });
+
+
+
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,511 @@
+{% include 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% load custom_tag %}
+{% load crispy_forms_tags %}
+{% load social_share %}
+
+{% block style %}
+<style>
+button{
+border: none;
+outline: none;
+background: initial;
+}
+
+button:hover{
+border: none;
+outline: none;
+background: initial;
+}
+
+button:focus{
+border: none;
+outline: none;
+background: initial;
+}
+
+button:click{
+border: none;
+outline: none;
+background: initial;
+}
+
+.caimg{
+border-radius: 100%;
+width: 100px;
+height: 100px;
+}
+
+input, select{
+  font-size: 15px;
+  color: var(--dark);
+  font-weight: 400;
+  outline: none;
+  height: 50px;
+  padding: 0 20px 0 20px;
+  width: 100%;
+  border: .1px solid #BF00FF;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  background: var(--grey);
+}
+
+.upfo{
+  background-color: #ba67c8;
+  margin-bottom: 1em;
+  font-size: 16px;
+  color: var(--white);
+  font-weight: 400;
+  outline: none;
+  height: 50px;
+  padding: 5px;
+  width: 100%;
+  border: none;
+  border-radius: 100px;
+  transition: all 0.5s ease;
+}
+.upfo:hover, .upfo:focus{
+    background-color: #BF00FF;
+    color: var(--white);
+}
+
+.space{
+    height: 250px;
+    width: 100%;
+    visibility: hidden;
+}
+
+.moda{
+  gap: 0.4rem;
+  width: 50%;
+  padding: 30px;
+  height: 50%;
+  overflow-x: auto;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--lightgrey);
+  border: .1px solid rgba(0,0,0, 0.2);
+  border-radius: 15px;
+  z-index: 1000;
+  animation-name: small_popup;
+  animation-duration: .1s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes small_popup{
+    0%{
+          width: 10%;
+          height: 10%;
+    }
+    50%{
+          width: 30%;
+          height: 30%;
+    }
+    100%{
+          width: 50%;
+          height: 50%;
+    }
+}
+
+
+.btn-close{
+  padding: 10px;
+  border-radius: 50%;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 900;
+}
+.hidden {
+  display: none;
+}
+
+.empty{
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 700px) {
+
+.moda{
+  width: 90%;
+  padding: 30px;
+  height: 50%;
+  gap: 0.4rem;
+  overflow-x: auto;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--white);
+  border: .1px solid rgba(0,0,0, 0.1);
+  border-radius: 15px;
+  z-index: 1000;
+  animation-name: small_popup;
+  animation-duration: .1s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes small_popup{
+    0%{
+          width: 30%;
+          height: 10%;
+    }
+    50%{
+          width: 60%;
+          height: 30%;
+    }
+    100%{
+          width: 90%;
+          height: 50%;
+    }
+}
+
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+
+<div class="container-fluid mt-3">
+    <div class="tag-ro">
+        <div class="left-side"></div>
+
+        <div class="main-posts">
+
+            <div class="d-flex">
+                <span class="ml-3">
+                    <img class="rounded-circle caimg" alt="{{ post.user.username }}"
+                     src="{{ cat.image.url }}"
+                     style="">
+                </span>
+                <span class="ta-l m-3">
+                    <h1 class="ta-l mt-2">{{ cat }}</h1>
+                    {% if us == request.user %}
+                    <span class="d-flex ">
+                    <span class="mr-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                             class="bi bi-trash delete " id="{{ cat.id }}" style=""
+                             viewBox="0 0 16 16">
+                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                            <path fill-rule="evenodd"
+                                  d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                        </svg>
+                    </span>
+                    <span class="btn-open ml-3 mr-3">
+                        <svg width="22" height="22" viewBox="0 0 16 16" class="bi bi-pencil" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M11.293 1.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1 0 1.414l-9 9a1 1 0 0 1-.39.242l-3 1a1 1 0 0 1-1.266-1.265l1-3a1 1 0 0 1 .242-.391l9-9zM12 2l2 2-9 9-3 1 1-3 9-9z"/>
+                            <path fill-rule="evenodd" d="M12.146 6.354l-2.5-2.5.708-.708 2.5 2.5-.707.708zM3 10v.5a.5.5 0 0 0 .5.5H4v.5a.5.5 0 0 0 .5.5H5v.5a.5.5 0 0 0 .5.5H6v-1.5a.5.5 0 0 0-.5-.5H5v-.5a.5.5 0 0 0-.5-.5H3z"/>
+                        </svg>
+                    </span>
+                    {% endif %}
+                    <span class="d-flex" style="">
+                        <span class="favourite">
+                            {% if user.is_authenticated %}
+                                <form action="{% url 'favourite-category' %}" method="POST" style="" id="favourite">
+                                {% csrf_token %}
+                                {% if is_favourite %}
+                                <button type="submit" name="po_id" id="fe" value="{{ cat.id }}" class="btfav bt bgc">
+                                    <svg xmlns="http://www.w3.org/2000/svg" id="{{cat.id}}" width="22" height="22" fill="#BF00FF" class="bi bi-bookmark-heart-fill fav" viewBox="0 0 16 16">
+                                      <path d="M2 15.5a.5.5 0 0 0 .74.439L8 13.069l5.26 2.87A.5.5 0 0 0 14 15.5V2a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v13.5zM8 4.41c1.387-1.425 4.854 1.07 0 4.277C3.146 5.48 6.613 2.986 8 4.412z"/>
+                                    </svg>
+                                </button>
+                                {% else %}
+                                <button type="submit" name="po_id" id="fe" value="{{ cat.id }}" class="btunfav bt bgc">
+                                    <svg xmlns="http://www.w3.org/2000/svg" id="{{cat.id}}" class="unfav fav" height="27" fill="currentColor" viewBox="0 -960 960 960" width="27"><path d="M252-198v-535.333q0-23.334 16.075-39.667Q284.15-789.333 308-789.333h344q23.85 0 39.925 16.333Q708-756.667 708-733.333V-198l-228-98-228 98Zm24-38 204-87.333L684-236v-497.333q0-12-10-22t-22-10H308q-12 0-22 10t-10 22V-236Zm0-529.333h408-408Z"/></svg>
+                                </button>
+                                {% endif %}
+                            </form>
+                            {% else %}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="#BF00FF" class="bi bi-bookmark-heart-fill" viewBox="0 0 16 16">
+                                  <path d="M2 15.5a.5.5 0 0 0 .74.439L8 13.069l5.26 2.87A.5.5 0 0 0 14 15.5V2a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v13.5zM8 4.41c1.387-1.425 4.854 1.07 0 4.277C3.146 5.48 6.613 2.986 8 4.412z"/>
+                                </svg>
+                            {% endif %}
+                        </span>
+                        <span class="mt-2" id="favourite-count">
+                        {% if total_favourite == None %}
+                             0
+                        {% else %}
+                        {{ total_favourite }}
+                        {% endif %}
+                        </span>
+                    </span>
+                    </span>
+                </span>
+            </div>
+
+            <div class="infinite-container tag">
+                {% for p in users %}
+
+                <div class="main-content infinite-item">
+
+                    <div class=" mt-3 " style="width: 100%;">
+                        <div class="d-flex">
+
+                            <span>
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <img src="{{ p.user.profile.profileImage.url }}" class="profile-img " alt="DP">
+                                    </a>
+                                </span>
+
+                            <span class="" style="display: flex; flex-direction: column;">
+                                <span class="fullname">
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <b>{{ p.user.name }}</b>
+                                    </a>
+                                </span>
+                                <span>
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <small class="un username">@{{ p.user.username }}</small> |
+                                        <small class="un">{{p.date|timesince|da}}</small>
+                                    </a>
+                                </span>
+                            </span>
+
+                        </div>
+
+                        <div class=" ">
+
+                            <div class="carousel-inner" role="listbox">
+                                <a href="{% url 'post-detail' pk=p.pk %}" style="">
+                                    {% if p.file.count > 0 %}
+                                    {% for img in p.file.all %}
+                                        {% if forloop.counter > 1 %}
+                                            <div class="numopost">
+                                            <span>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" class="bi bi-files mb-1" viewBox="0 0 16 16">
+                                                  <path d="M13 0H6a2 2 0 0 0-2 2 2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2 2 2 0 0 0 2-2V2a2 2 0 0 0-2-2m0 13V4a2 2 0 0 0-2-2H5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1M3 4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+                                                </svg>
+                                            </span>
+                                            <span class="ml-1">{{ forloop.counter }}</span>
+                                        </div>
+                                        {% endif %}
+                                    <div class="carousel-item text-center text-light {% if forloop.first %} active{% endif %}">
+                                    {% if img.file.url|slice:"-3:" == 'mp4' or img.file.url|slice:"-3:" == 'mp3' or img.file.url|slice:"-3:" == 'mkv' %}
+
+
+                                        <video class="vid tag-img-post lazy" id="vid{{p.id}}" loop>
+                                            <source src="{{img.file.url}}" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+
+                                    {% else %}
+                                    <img class="img-fluid tag-img-post " id="" loading="lazy" src="{{ img.file.url }}"
+                                         alt="{{ p.name }}" style="">
+
+                                    {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                    {% endif %}
+                                </a>
+                                </div>
+                            <div class="m-1">
+                                    {% if p.price %}
+
+                                    {% if p.discount %}
+                                    <h6 class="pode del">
+                                        <del>{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{ p.price|intcomma }}
+                                        </del>
+                                    </h6>
+                                    <h5 class="pode">{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{ p.discount|intcomma }}</h5>
+                                    {% else %}
+                                    <h5 class="pode">{% if p.currency == None %}₦{% else %}{{p.currency}}{% endif %} {{p.price|intcomma }}</h5>
+                                    {% endif %}
+
+                                    {% else %}
+                                    {% endif %}
+                                </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% empty %}
+                <h2 class="empty">Empty category </h2>
+                {% endfor %}
+            </div>
+
+
+        </div>
+
+        <div class="right-side ml-3"></div>
+
+    </div>
+</div>
+
+<div class="moda hidden" tabindex="-1">
+
+    <div class="flex">
+          <div class="btn-close ron">⨉</div>
+    </div>
+        <form method="POST" enctype="multipart/form-data" id="catiform">
+            {% csrf_token %}
+            {{ form|crispy }}<br>
+            <button class="btn btn-info upfo" id="btn" type="submit" >update category</button>
+        </form>
+</div>
+
+<div class="overlay hidden"></div>
+
+<script>
+{% if us == request.user %}
+
+$(document).on('click', '.delete', function(e) {
+    e.preventDefault();
+
+    var catid = e.currentTarget.id
+
+    $.ajax({
+        type: 'POST',
+        url: '{% url "account:delete-category" %}',
+        data:{
+            id: catid,
+            csrfmiddlewaretoken: '{{ csrf_token }}',
+        },
+        dataType: "json",
+        success: function (data) {
+            if (data.deleted == 'good')
+            {window.location.href = '/{{cat.user.username}}'}
+        }
+    })
+})
+
+var $body = document.getElementsByTagName('body')[0];
+const modal = document.querySelector(".moda");
+const overlay = document.querySelector(".overlay");
+const openModalBtn = document.querySelector(".btn-open");
+const closeModalBtn = document.querySelector(".btn-close");
+
+
+const openModal = function () {
+  modal.classList.remove("hidden");
+  overlay.classList.remove("hidden");
+  $body.style.overflow = 'hidden'
+};
+
+const closeModal = function () {
+  modal.classList.add("hidden");
+  overlay.classList.add("hidden");
+  $body.style.overflowY = 'auto'
+};
+
+closeModalBtn.addEventListener("click", closeModal);
+openModalBtn.addEventListener("click", openModal);
+overlay.addEventListener("click", closeModal);
+
+{% endif %}
+</script>
+<script>
+
+    $(document).on('click', '#favourite', function(e) {
+        e.preventDefault();
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'favourite-category' %}",
+            data:{
+                po_id:$('#fe').val(),
+                csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val(),
+            },
+            dataType: "json",
+            success: function (data) {
+                if (data.total_favourite === null){document.getElementById('favourite-count').innerText = `0`}
+                else{document.getElementById('favourite-count').innerText = `${data.total_favourite}`}
+
+                if (data.is_favourite == false){
+                document.getElementById('favourite').innerHTML = `
+                    <button type="submit" name="po_id" id="fe" value="${data.po_id}" class="btunfav">
+                    <svg xmlns="http://www.w3.org/2000/svg" id="${data.po_id}" class="fav" height="27" viewBox="0 -960 960 960" width="27"><path d="M252-198v-535.333q0-23.334 16.075-39.667Q284.15-789.333 308-789.333h344q23.85 0 39.925 16.333Q708-756.667 708-733.333V-198l-228-98-228 98Zm24-38 204-87.333L684-236v-497.333q0-12-10-22t-22-10H308q-12 0-22 10t-10 22V-236Zm0-529.333h408-408Z"/></svg>
+                    </button>`
+                }
+                else if (data.is_favourite == true){
+                 document.getElementById('favourite').innerHTML = `
+                    <button type="submit" name="po_id" id="fe" value="${data.po_id}" class="btfav">
+                   <svg xmlns="http://www.w3.org/2000/svg" id="${data.po_id}" width="22" height="22" fill="#BF00FF" class="bi bi-bookmark-heart-fill" viewBox="0 0 16 16">
+                      <path d="M2 15.5a.5.5 0 0 0 .74.439L8 13.069l5.26 2.87A.5.5 0 0 0 14 15.5V2a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v13.5zM8 4.41c1.387-1.425 4.854 1.07 0 4.277C3.146 5.48 6.613 2.986 8 4.412z"/>
+                    </svg>
+                    </button>`
+                }
+            }
+        })
+
+    })
+
+</script>
+
+<script src="{% static 'js/jquery.waypoints.min.js' %}" ></script>
+<script src="{% static 'js/infinite.min.js' %}" ></script>
+<script>
+
+var videos
+videos = document.querySelectorAll("video");
+
+var infinite = new Waypoint.Infinite({
+  element: $('.infinite-container')[0],
+  onBeforePageLoad: function () {
+    $('.loading').show();
+  },
+  onAfterPageLoad: function ($items) {
+    $('.loading').hide();
+    videos = document.querySelectorAll("video");
+    playPauseVideo(videos)
+  }
+});
+
+
+
+function playPauseVideo(videos) {
+
+for (fi = 0; fi < videos.length; fi++) {
+    videos[fi].muted = true;
+
+    let options = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 1.0
+    }
+    let vv = videos[fi].id
+    let callback = (entries, observer) => {
+        entries.forEach(entry => {
+            if(entry.target.id == `${vv}`){
+                if(entry.isIntersecting){
+                    entry.target.play()
+                }else{
+                    entry.target.pause()
+                }
+            }
+        })
+    }
+    let observer = new IntersectionObserver(callback, options)
+    observer.observe(document.querySelector(`#${vv}`));
+}
+}
+
+playPauseVideo(videos);
+
+
+</script>
+
+
+{% endblock %}

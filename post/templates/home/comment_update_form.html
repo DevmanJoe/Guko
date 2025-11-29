@@ -1,0 +1,78 @@
+{% load static %}
+{% load custom_tag %}
+{% load crispy_forms_tags %}
+<style>
+.update-comment #comment{
+  font-size: 15px;
+  color: var(--dark);
+  font-weight: 400;
+  outline: none;
+  height: 100px;
+  width: 100%;
+  border: .1px solid rgba(0,0,0, 0.1);
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  background: var(--grey);
+  padding: 5px 45px 5px 10px;
+  resize: none;
+}
+</style>
+
+<form style="" id="cform" class="mt-1 cform" method="POST" action="{% url 'comment-update' pk=id %}" oninput="inp()">
+    {% csrf_token %}
+    <div>
+      <span class="commenting update-comment d-flex justify-content-center">
+          {{ comment_form|crispy }}
+          <span class="bx-send">
+                <label for="send-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-send-fill upcomm-send" viewBox="0 0 16 16">
+                      <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                    </svg>
+                </label>
+                <input class="bt" id="send-button" type="submit"  style="display: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--username)" class="bi bi-send-fill nosend" viewBox="0 0 16 16">
+                    <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                </svg>
+          </span>
+      </span>
+    </div>
+</form>
+
+
+<script>
+function inp(){
+   var comment = document.getElementById("comment")
+   if (comment.value.length == 0){
+        $('.upcomm-send').hide()
+        $('.nosend').show()
+   }
+  else if (comment.value.length > 0){
+        $('.upcomm-send').show()
+        $('.nosend').hide()
+   }
+}
+
+
+$(document).on('submit', '.cform', function(event) {
+  event.preventDefault();
+  $.ajax({ // create an AJAX call...
+      data: $(this).serialize(), // get the form data
+      type: $(this).attr('method'), // GET or POST
+      url: $(this).attr('action'), // the file to call
+      success: function(data) {
+          if (data.msg === 'good'){
+              $('.comm-send').hide()
+              $('#moe').load(" #moe "); // update the DIV
+              mo.classList.add("hidden");
+              overl.classList.add("hidden");
+              $body.style.overflowY = 'auto'
+        }
+      }
+  });
+  return false;
+});
+
+$(function($){
+  $('textarea').autoresize(1, 5);
+});
+</script>

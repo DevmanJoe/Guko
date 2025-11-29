@@ -1,0 +1,575 @@
+{% load static %}
+{% load custom_tag %}
+{% load crispy_forms_tags %}
+
+<style>
+    
+.cent{
+    display: flex;
+}
+
+.ts{
+font-size: 15px;
+}
+
+.jcs{
+}
+	.msg_comment_cotainer{
+	    width: auto;
+	    min-width: 30px;
+	    max-width: 100%;
+	    height: auto;
+	    margin-top: auto;
+		margin-bottom: auto;
+		margin-left: 6px;
+		border-radius: 10px;
+		padding-left: 4px;
+		padding-right: 4px;
+		padding-top: 1px;
+		padding-bottom: 1px;
+		position: relative;
+	}
+	.msg_cotainer_send{
+		width: auto;
+		min-width: 30px;
+		max-width: 100%;
+	    height: auto;
+	    margin-top: auto;
+		margin-bottom: auto;
+		margin-right: 6px;
+		border-radius: 10px;
+		padding-left: 4px;
+		padding-right: 4px;
+		padding-top: 1px;
+		padding-bottom: 1px;
+		position: relative;
+	}
+	.msg_time{
+		position: absolute;
+		left: 0;
+		width: 200px;
+		bottom: -15px;
+		color: black;
+		font-size: 10px;
+	}
+	.msg_time_send{
+		position: absolute;
+		right:0;
+		width: 160px;
+		bottom: -15px;
+		color: black;
+		font-size: 10px;
+		margin-top: 10px;
+	}
+
+	#rs{
+	border: 1px 1px 1px 0px solid puprle;
+	 border-radius: 0px 20px 20px 0px;
+	}
+	#sev{
+	border: 1px 1px 1px 0px solid puprle;
+	 border-radius: 0px 20px 20px 0px;
+	}
+	.bt{border: 1px 1px 1px 0px solid puprle;}
+
+#moe{
+    height: auto;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+#sen{
+    border-radius: 0px 20px 20px 0px;
+    border: 1px 1px 1px 1px solid puprle;
+}
+#send{
+    padding: 4px;
+    border: 0px;
+    border-radius: 0px 20px 20px 0px;
+    width: auto !important;
+    border: 1px 1px 1px 1px solid puprle;
+   height: 40px !important;
+}
+.sen{
+    padding: 4px;
+    border: 1px;
+    border-radius: 0px 20px 20px 0px;
+    width: auto !important;
+    border: 1px 1px 1px 1px solid puprle;
+    height: 40px !important;
+}
+.se{
+    height: 40px !important;
+    width: 50px;
+    padding: 4px;
+    border: 1px 1px 1px 1px solid puprle;
+    border-radius: 0px 20px 20px 0px;
+}
+
+
+.user_img_msg{
+    width: 25px; height: 25px;
+}
+#pro{
+    height: 40px; width: 40px;
+}
+#form{
+    display: flex;
+}
+
+.ctent{
+    height: auto;
+    width: auto;
+    font-size: 14px;
+    padding: 10px; border-radius: 15px; margin: 5px;
+    overflow-wrap: break-word;
+    display:inline-block;
+    width: 100%;
+    line-height:28px;
+    background: var(--grey);
+}
+
+.comm-send, .upcomm-send{
+    display: none;
+}
+    
+</style>
+
+<style>
+#comment, #reply{
+  font-size: 15px;
+  color: var(--dark);
+  font-weight: 400;
+  outline: none;
+  height: 40px;
+  width: 100%;
+  border: .1px solid rgba(0,0,0, 0.1);
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  background: var(--grey);
+  padding: 5px 40px 5px 30px;
+  resize: none;
+}
+
+.bx-send, .bx-media{
+    font-size: 20px;
+    color: #000;
+    z-index: 200;
+}
+
+.bx-send{
+margin-left: -40px;
+border-radius: 29px;
+}
+</style>
+
+<style>
+
+.mo {
+  width: auto;
+  padding: 30px;
+  height: 30%;
+  gap: 0.4rem;
+  padding: 30px;
+  overflow-x: auto;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--lightgrey);
+  border: .1px solid rgba(0,0,0, 0.2);
+  border-radius: 15px;
+  z-index: 1000;
+    box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 7px 20px 0 rgba(0, 0, 0, 0.17);
+  	animation-name: fade;
+	animation-duration: 1s;
+}
+
+.overl {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1;
+}
+.hidden {
+  display: none;
+}
+
+@media(max-width: 710px){
+
+.mo {
+  width: 90%;;
+  padding: 30px;
+  height: 30%;
+  gap: 0.4rem;
+  padding: 30px;
+  overflow-x: auto;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--lightgrey);
+  border: .1px solid rgba(0,0,0, 0.2);
+  border-radius: 15px;
+  z-index: 1000;
+    box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 7px 20px 0 rgba(0, 0, 0, 0.17);
+  	animation-name: fade;
+	animation-duration: 1s;
+}
+}
+
+</style>
+
+
+<div class="mb-2" style="">
+    {% if comment.count == 0 %}
+    0 comment{{ comment|pluralize }}
+    {% elif comment.count > 0 %}
+    {{ comment.count|conv }} comment{{ comment|pluralize }}
+    {% endif %}
+</div>
+<div class="mo hidden">
+    <div class="d-flex">
+        <div  class="mr-3" id="filteredProducts"></div>
+        <div class="clo ron ml-4" style="display: none;">⨉</div>
+    </div>
+</div>
+<div class="overl hidden"></div>
+
+<span class="ml-3 mr-5 com-card">
+    {% if user.is_authenticated %}
+    <form style="" id="form" class="mt-1 form comm-fom" method="POST" action="{{ request.build_absolute_uri }}" oninput="inni()">
+        {% csrf_token %}
+        <div>
+          <span class="commenting d-flex justify-content-center">
+
+              {{ comment_form|crispy}}
+              <span class="bx-send">
+                    <label for="send-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-send-fill comm-send" viewBox="0 0 16 16">
+                          <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                        </svg>
+                    </label>
+                    <input class="bt" id="send-button" type="submit"  style="display: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--username)" class="bi bi-send-fill comm-nosend" viewBox="0 0 16 16">
+                        <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                    </svg>
+              </span>
+          </span>
+        </div>
+    </form>
+    {% else %}
+    {% endif %}
+</span>
+
+<div class=" mt-1" id="moe">
+
+    {% for c in comment %}
+    <div class="d-flex justify-content-start mb-1 pb-2 jcs commments" style="" id="commm{{ c.id }}">
+        <div class="img_cont_msg">
+            <a href="{% url 'profile' c.user.username %}">
+            <img class="rounded-circle account-img " style="" id="pro" alt="{{ c.user.username | capfirst}}"
+                 src="{{ c.user.profile.profileImage.url }}"></a>
+        </div>
+        <div class="msg_comment_cotainer msc pb-1 pt-2">
+
+            <span id="comments">
+                <span class="d-flex mb-1" style="justify-content: space-between;">
+                    <div>
+                        <a href="{% url 'profile' c.user.username %}">
+                        <small id="commenter" class="mr-3 un"><b>@{{ c.user.username | capfirst}}</b></small>
+                        </a>
+                    </div>
+                    <div class="d-flex justify-content-space-even;">
+                            {% if c.replies.all.count == 0 %}
+                                <div class="un ml-2 ts"><b>{{ c.replies.all.count }}</b> <small class="un">replies</small></div>
+                            {% else %}
+                                {% if c.replies.all.count  == 1 %}
+                                    <div class="un ml-2 ts"><b>{{ c.replies.all.count }}</b> <small class="un">reply</small></div>
+                                {% elif c.replies.all.count > 1 %}
+                                    <div class="un ml-2 ts"><b>{{ c.replies.all.count|conv }}</b> <small class="un">replies</small></div>
+                                {% endif %}
+                            {% endif %}
+
+                    <span class="ml-2 mr-2">
+                        <b class="likco{{c.id}} un">
+                            {% if c.total_comment_likes == 0 %}0
+                            {% else %}
+                               {{ c.total_comment_likes|conv }}
+                            {% endif %}
+                        </b>
+                        <span class="lik{{c.id}} un">
+                            {% with like=c.comment_likes.all %}
+                            {% if request.user in like %}
+                                <svg width="18" height="18" fill="red" class="comment-love" id="{{c.id}}" viewBox="0 0 16 16"> <path fill-rule="red" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>
+                            {% else %}
+                                <svg width="18" height="18" fill="currentColor" class="unlove comment-love" id="{{c.id}}" viewBox="0 0 16 16"> <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>
+                            {% endif %}
+                            {% endwith %}
+                        </span>
+                    </span>
+                    </div>
+                </span>
+
+
+                <div class="ctent" style="">
+                    {{ c.content }}
+                </div>
+
+            <span class="d-flex" style="justify-content: space-between;">
+            {% if request.user.is_authenticated %}
+            <span class="reply-btn ml-2 mt-1 " id="{{c.id}}rep" style="padding: 0; margin: 0; cursor: pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-reply-all-fill" viewBox="0 0 16 16">
+                  <path d="M8.021 11.9 3.453 8.62a.719.719 0 0 1 0-1.238L8.021 4.1a.716.716 0 0 1 1.079.619V6c1.5 0 6 0 7 8-2.5-4.5-7-4-7-4v1.281c0 .56-.606.898-1.079.62z"/>
+                  <path d="M5.232 4.293a.5.5 0 0 1-.106.7L1.114 7.945a.5.5 0 0 1-.042.028.147.147 0 0 0 0 .252.503.503 0 0 1 .042.028l4.012 2.954a.5.5 0 1 1-.593.805L.539 9.073a1.147 1.147 0 0 1 0-1.946l3.994-2.94a.5.5 0 0 1 .699.106z"/>
+                </svg>
+                </span>
+            {% endif %}
+             {% if request.user.is_authenticated %}
+             {% if request.user == c.user %}
+            <span class=" ml-3 mt-1 mr-3 " style="padding: 0; margin: 0; cursor: pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor"
+                     class="bi bi-trash delete " id="{{ c.id }}" style=""
+                     viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd"
+                          d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+            </span>
+             <span class="com-up mt-1" id="{{ c.id }}">
+                <svg width="18" height="18" viewBox="0 0 16 16" class="bi bi-pencil" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M11.293 1.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1 0 1.414l-9 9a1 1 0 0 1-.39.242l-3 1a1 1 0 0 1-1.266-1.265l1-3a1 1 0 0 1 .242-.391l9-9zM12 2l2 2-9 9-3 1 1-3 9-9z"/><path fill-rule="evenodd" d="M12.146 6.354l-2.5-2.5.708-.708 2.5 2.5-.707.708zM3 10v.5a.5.5 0 0 0 .5.5H4v.5a.5.5 0 0 0 .5.5H5v.5a.5.5 0 0 0 .5.5H6v-1.5a.5.5 0 0 0-.5-.5H5v-.5a.5.5 0 0 0-.5-.5H3z"/></svg>
+             </span>
+            {% endif %}
+            {% endif %}
+
+            <small class="un ml-3 ts mt-1 mr-2 ts">{{ c.date|timesince|da }}</small>
+            </span>
+            </span>
+
+        </div>
+    </div>
+
+
+     <div class="reply-form mt-2 mb-2 ml-4 reply-comment rf{{ c.id }}" style="display: none;">
+        {% if user.is_authenticated %}
+
+        <form id="fo" class="form re-fo{{c.id}}" method="POST" action="{{ request.build_absolute_uri }}"  oninput="inn({{ c.id }})" >
+            {% csrf_token %}
+            <center style="" class="cent">
+                <div class="">
+            <input type="hidden" name="comment_pk" value="{{ c.id }}" id="comment_pk">
+            <textarea name="content" cols="40" rows="3" class="reply-form reply-comm{{c.id}} textarea" id="reply" placeholder="reply" required="" style="resize: none;"></textarea>
+             </div>
+             <div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--username)" class="bi bi-send-fill rep-nosend{{c.id}} bx-send mt-2" viewBox="0 0 16 16">
+                <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+            </svg>
+            <label for="rs{{c.id}}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" style="display: none;" class="bi bi-send-fill rep-send{{c.id}} bx-send mt-2" viewBox="0 0 16 16">
+                  <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                </svg>
+            </label>
+            <input class="bt" id="rs{{c.id}}" type="submit"  style="display: none;">
+        </div>
+            </center>
+        </form>
+
+        {% else %}
+
+        {% endif %}
+        </div>
+
+
+    <div id="rep">
+    {% for reply in c.replies.all %}
+    <div class="d-flex justify-content-start mb-1 pb-1 ml-5 jcs" style="" id="reppp{{ reply.id }}">
+
+        <div class="img_cont_msg ">
+            <a href="{% url 'profile'  reply.user.username %}" class="" style="">
+            <img class="rounded-circle user_img_msg" src="{{ reply.user.profile.profileImage.url }}" alt="{{ reply.user.username | capfirst}}" style="">
+            </a>
+        </div>
+        <div class="msg_comment_cotainer msc pb-1 pt-1" style="">
+            <span style="display: flex; flex-direction: column;">
+                <span class="d-flex justify-content-space-between">
+                    <span class="mr-5">
+                        <small class="mb-1 un"><a href="{% url 'profile'  reply.user.username %}" class="" style=""><b>@{{ reply.user.username | capfirst}}</b></a></small>
+                    </span>
+                    <span class="">
+                <b class="likco{{reply.id}} un">
+                    {% if reply.total_comment_likes == 0 %}0
+                    {% else %}
+                       {{ reply.total_comment_likes|conv }}
+                    {% endif %}
+                </b>
+                <span class="lik{{reply.id}} un">
+                    {% with like=reply.comment_likes.all %}
+                        {% if request.user in like %}
+                            <svg width="18" height="18" fill="red" class="comment-love" id="{{reply.id}}" viewBox="0 0 16 16"> <path fill-rule="red" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>
+                        {% else %}
+                            <svg width="18" height="18" fill="currentColor" class="unlove comment-love" id="{{reply.id}}" viewBox="0 0 16 16"> <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/></svg>
+                        {% endif %}
+                    {% endwith %}
+                </span>
+            </span>
+                </span>
+                 <span class="ctent" style="">
+                     {{ reply.content }}
+                </span>
+            <span class="d-flex" style="justify-content: space-between;">
+
+             {% if request.user.is_authenticated %}
+             {% if request.user == reply.user %}
+            <span class=" ml-2 mt-1 mr-4 " style="padding: 0; margin: 0; cursor: pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                     class="bi bi-trash delete " id="{{ reply.id }}" style=""
+                     viewBox="0 0 16 16">
+                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                    <path fill-rule="evenodd"
+                          d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                </svg>
+            </span>
+                <span class="com-up mt-1" id="{{ reply.id }}">
+                    <svg width="18" height="18" viewBox="0 0 16 16" class="bi bi-pencil" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M11.293 1.293a1 1 0 0 1 1.414 0l2 2a1 1 0 0 1 0 1.414l-9 9a1 1 0 0 1-.39.242l-3 1a1 1 0 0 1-1.266-1.265l1-3a1 1 0 0 1 .242-.391l9-9zM12 2l2 2-9 9-3 1 1-3 9-9z"/><path fill-rule="evenodd" d="M12.146 6.354l-2.5-2.5.708-.708 2.5 2.5-.707.708zM3 10v.5a.5.5 0 0 0 .5.5H4v.5a.5.5 0 0 0 .5.5H5v.5a.5.5 0 0 0 .5.5H6v-1.5a.5.5 0 0 0-.5-.5H5v-.5a.5.5 0 0 0-.5-.5H3z"/></svg>
+                </span>
+            {% endif %}
+            {% endif %}
+
+            <small class="un ml-2 mt-1 ts ml-2">{{ reply.date|timesince|da }}</small>
+            </span>
+            </span>
+            </span>
+
+        </div>
+
+    </div>
+    {% endfor %}
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<script src="{% static 'js/jquery-auto-resize.min.js' %}"></script>
+
+<script>
+
+const mo = document.querySelector(".mo");
+const overl = document.querySelector(".overl");
+const close = document.querySelector(".clo");
+
+
+const closeMod = function () {
+  mo.classList.add("hidden");
+  overl.classList.add("hidden");
+  $body.style.overflowY = 'auto'
+};
+
+close.addEventListener("click", closeMod);
+overl.addEventListener("click", closeMod);
+var cp = document.querySelector(".com-up")
+
+
+$(document).on('click', '.com-up', (e) => {
+e.preventDefault()
+
+let cpid = e.currentTarget.id
+
+        $.ajax({
+            url: `/comment/${cpid}/update/`,
+            data: {
+                'csrfmiddlewaretoken': '{{ csrf_token }}',
+            },
+            dataType:'json',
+            type: 'get',
+            success: function(res){
+                mo.classList.remove("hidden");
+                overl.classList.remove("hidden");
+                $body.style.overflow = 'hidden'
+                $("#filteredProducts").html(res.data);
+                document.querySelector('.clo').style.display = 'flex'
+            }
+
+        })
+
+})
+
+
+$(function($){
+  $('textarea').autoresize(1, 5);
+});
+
+(function($){
+    $(document).on('click', '.reply-btn', (e) => {
+    e.preventDefault()
+
+    let re = e.currentTarget.id.replace( "rep", "" )
+    var fr = document.querySelector(".rf"+re)
+    if (fr.style.display === 'none'){fr.style.display = 'block'}
+    else{fr.style.display = 'none'}
+
+    });
+}(jQuery));
+
+
+(function($){
+    $(document).on('click', '.delete', (e) => {
+    e.preventDefault()
+
+    id = e.currentTarget.id
+
+        $.ajax({
+            url: "{% url 'delete-comment' %}",
+            type: "POST",
+            data: {
+                'id': id,
+                'csrfmiddlewaretoken': '{{ csrf_token }}',
+            },
+            success: (d) => {
+            if (d.deleted == 'good'){
+                $(`#commm${e.currentTarget.id}`).remove();
+               $(`#reppp${e.currentTarget.id}`).remove();
+                }
+            }
+
+        })
+        return false;
+    });
+}(jQuery));
+
+
+
+   function inni(){
+       var comment = document.getElementById("comment")
+       if (comment.value.length == 0){
+            $('.comm-send').hide()
+            $('.comm-nosend').show()
+       }
+      else if (comment.value.length > 0){
+            $('.comm-send').show()
+            $('.comm-nosend').hide()
+       }
+   }
+
+
+function inn(e){
+   var reply = document.querySelector(`.reply-comm${e}`)
+   if (reply.value.length == 0){
+     $(`.rep-send${e}`).hide()
+     $(`.rep-nosend${e}`).show()
+  }
+  else if (reply.value.length > 0){
+        $(`.rep-send${e}`).show()
+        $(`.rep-nosend${e}`).hide()
+  }
+}
+
+
+</script>

@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load  custom_tag %}
+{% load humanize %}
+{% load crispy_forms_tags %}
+
+
+{% block content %}
+
+
+<div class="container-fluid mt-3">
+    <div class="tag-ro">
+        <div class="left-side"></div>
+
+
+        <div class="main-posts">
+
+            <div class="infinite-container tag">
+                {% for p in post %}
+
+                <div class="main-content infinite-item">
+
+                    <div class=" mt-3 " style="width: 100%;">
+                        <div class="d-flex">
+
+                            <span>
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <img src="{{ p.user.profile.profileImage.url }}" class="profile-img " alt="DP">
+                                    </a>
+                                </span>
+
+                            <span class="" style="display: flex; flex-direction: column;">
+                                <span class="fullname">
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <b>{{ p.user.name }}</b>
+                                    </a>
+                                </span>
+                                <span>
+                                    <a href="{% url 'profile' p.user.username %}">
+                                        <small class="un username">@{{ p.user.username }}</small>
+                                    </a>
+                                </span>
+                            </span>
+
+                        </div>
+
+                        <div class=" ">
+
+                            <div class="" role="listbox">
+                                <a href="{% url 'account:category' p.user.username p.category.name|slugify p.category.pk %}" style="">
+                                    <h2 class="un ml-2 m-2">{{ p.category.name }}</h2>
+                                    <img class="img-fluid tag-img-post " id="" loading="lazy" src="{{ p.category.image.url }}"
+                                         alt="{{ p.category.name }}" style="">
+                                </a>
+                                </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% empty %}
+                <h2 class="empty">No favourite Category</h2>
+                {% endfor %}
+            </div>
+
+                <div class="ta-c">
+                  {% if post.has_next %}
+                    <a class="infinite-more-link" href="?page={{ post.next_page_number }}">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </a>
+                  {% endif %}
+
+                    <div class="loading" style=""></div>
+
+                </div>
+
+        </div>
+
+
+        <div class="right-side ml-3"></div>
+
+    </div>
+</div>
+
+
+
+<script src="{% static 'js/jquery.waypoints.min.js' %}" ></script>
+<script src="{% static 'js/infinite.min.js' %}" ></script>
+<script src="{% static 'js/jwpi.js' %}" ></script>
+<script defer>
+
+</script>
+{% endblock %}

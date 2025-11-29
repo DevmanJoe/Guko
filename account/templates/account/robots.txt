@@ -1,0 +1,18 @@
+User-Agent: *
+
+Disallow: /directory/
+Disallow: /like-comment
+Disallow: /post
+Disallow: /sdjem
+Disallow: /direct
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /like
+Disallow: /conf
+Disallow: /notification
+Disallow: /shop
+Disallow: /ajaxpost
+Disallow: /favourite
+
+Sitemap: https://tlok.com/sitemap.xml

@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tag %}
+{% load humanize %}
+
+
+{% block content %}
+
+
+<div class="container-fluid mt-3">
+    <div class="ro">
+        <div class="left-side"></div>
+
+        <div class="main-posts">
+
+                {% if follow == 'follows' %}
+                    <div class="co infinite-container mb-4">
+                        <h2 class="white-important ta-c">
+                            Following
+                        </h2>
+                        {% for follow in follows %}
+
+                            <div class="infinite-item d-flex flex-direction-column sug-details mt-3">
+                                <div class="sugg-div">
+                                <span class="user-sugg ">
+                                    <span>
+                                        <img class="profile-img" src="{{ follow.followers.profile.profileImage.url }}" >
+                                        {% if follow.followers.profile.online == True %}
+                                        <div class="status"></div>
+                                        {% else %}
+                                        {% endif %}
+                                    </span>
+                                    <span class="">
+                                        <span class="sug-fullname mt-3">{{follow.followers.name}}</span><br>
+                                        <small class="sug-username">@{{follow.followers.username}}</small>
+                                    </span>
+                                </span>
+                                <span class="">
+                                   <button  class="follow-btn follow" name="follow" onclick="unfollow_user(this,'{{follow.followers.username}}')" type="submit">
+                                        Unfollow
+                                    </button>
+                                </span>
+                            </div>
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+                {% endif %}
+
+                {% if follow == 'followers' %}
+                    <div class="co infinite-container mb-4">
+                        <h2 class="white-important ta-c">
+                            Followers
+                        </h2>
+                        {% for follow in follows %}
+
+                        <div class="infinite-item d-flex flex-direction-column sug-details mt-3">
+                                <div class="sugg-div">
+                                <span class="user-sugg ">
+                                    <span>
+                                        <img class="profile-img" src="{{ follow.following.profile.profileImage.url }}" >
+                                        {% if follow.following.profile.online == True %}
+                                        <div class="status"></div>
+                                        {% else %}
+                                        {% endif %}
+                                    </span>
+                                    <span class="">
+                                        <span class="sug-fullname mt-3">{{follow.following.name}}</span><br>
+                                        <small class="sug-username">@{{follow.following.username}}</small>
+                                    </span>
+                                </span>
+                                <span class="">
+                                   <button  class="follow-btn follow" name="follow" onclick="follow_user(this,'{{follow.following.username}}')" type="submit">
+                                        Follow
+                                    </button>
+                                </span>
+                            </div>
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+                {% endif %}
+
+
+            <div class="ta-c">
+                  {% if page_obj.has_next %}
+                    <a class="infinite-more-link" href="?page={{ page_obj.next_page_number }}">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </div>
+                    </a>
+                  {% endif %}
+                    <div class="loading" style=""></div>
+
+                </div>
+        </div>
+
+        <div class="right-side ml-3"></div>
+    </div>
+</div>
+
+
+<script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+<script src="{% static 'js/infinite.min.js' %}"></script>
+<script src="{% static 'js/jwpi.js' %}"></script>
+<script>
+function follow_user(e, username) {
+
+var fow = e.parentElement
+
+if (fow.innerText == 'Unfollow'){fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Unfollow</button>`}
+
+else if (fow.innerText == 'Follow'){fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Follow</button>`}
+
+$.ajax({
+    type: 'POST',
+    url: `/account/userfollow/${username}`,
+    data:{
+        csrfmiddlewaretoken:'{{ csrf_token }}',
+    },
+    dataType: "json",
+    success: function (data) {
+        if (data.can_follow == false){
+        fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Follow</button>`
+        }else if (data.can_follow == true){
+        fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="follow_user(this,'${username}')" type="submit" id="foll">Unfollow</button>`
+        }
+    }
+})
+
+}
+
+</script>
+<script>
+function unfollow_user(e, username) {
+
+var fow = e.parentElement
+
+if (fow.innerText == 'Unfollow'){fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="unfollow_user(this,'${username}')" type="submit" id="foll">Unfollow</button>`}
+
+else if (fow.innerText == 'Follow'){fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="unfollow_user(this,'${username}')" type="submit" id="foll">Follow</button>`}
+
+$.ajax({
+    type: 'POST',
+    url: `/account/userfollow/${username}`,
+    data:{
+        csrfmiddlewaretoken:'{{ csrf_token }}',
+    },
+    dataType: "json",
+    success: function (data) {
+        if (data.can_follow == false){
+        fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="unfollow_user(this,'${username}')" type="submit" id="foll">Follow</button>`
+        }else if (data.can_follow == true){
+        fow.innerHTML = `<button  class="follow-btn follow" name="follow" onclick="unfollow_user(this,'${username}')" type="submit" id="foll">Unfollow</button>`
+        }
+    }
+})
+
+}
+
+</script>
+
+{% endblock %}
